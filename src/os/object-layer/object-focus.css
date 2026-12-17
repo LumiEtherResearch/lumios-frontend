@@ -1,0 +1,113 @@
+/* ═════════════ Level 3 — Object Focus View ═════════════ */
+.odf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--focus-backdrop);
+}
+.odf-overlay[data-entering] { animation: odf-fade 0.16s ease-out; }
+.odf-overlay[data-exiting] { animation: odf-fade 0.12s ease-in reverse; }
+.odf-modal { width: min(1144px, 100%); max-height: 100%; outline: none; }
+.odf-modal[data-entering] { animation: odf-zoom 0.18s ease-out; }
+@keyframes odf-fade { from { opacity: 0; } }
+@keyframes odf-zoom { from { transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .odf-overlay[data-entering], .odf-overlay[data-exiting], .odf-modal[data-entering] { animation: none; }
+}
+
+.odf {
+  padding: 22px;
+  background: var(--focus-frame-bg);
+  border: 1.5px solid var(--focus-frame-border);
+  border-radius: 26px;
+  box-shadow: var(--focus-frame-shadow);
+  outline: none;
+}
+.odf__inner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 96px);
+  overflow: hidden;
+  background: var(--focus-body-bg);
+  border: 1.5px solid var(--focus-inner-border);
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--focus-inner-rim);
+}
+
+/* header */
+.odf__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 24px;
+  height: 119px;
+  padding: 0 27px 0 31px;
+  background: var(--focus-header-bg);
+  border-bottom: 1.5px solid var(--focus-header-line);
+}
+.odf__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 97px;
+  height: 76px;
+  color: var(--tile-fg);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  border-radius: 12px;
+  box-shadow: var(--control-shadow);
+}
+.odf__titles { flex: 1; min-width: 0; }
+.odf__title { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; color: var(--text-strong); }
+.odf__subtitle { margin-top: 4px; font-size: 26px; letter-spacing: 2.6px; color: var(--text-secondary); line-height: 1.2; }
+.odf__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 67px;
+  height: 67px;
+  padding: 0;
+  color: var(--control-fg);
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  box-shadow: var(--control-shadow);
+  cursor: pointer;
+  outline: none;
+}
+.odf__close[data-hovered] { background: var(--control-bg-hover); }
+.odf__close[data-focus-visible] { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* body */
+.odf__body { flex: 1; min-height: 416px; overflow: auto; scrollbar-color: var(--scrollbar-thumb) transparent; }
+
+/* donut: large ring + large legend */
+.odf__body--donut { display: flex; align-items: center; padding: 18px 80px 0 113px; }
+.odf__body--donut .os-donut { gap: 101px; padding: 0; }
+.odf__body--donut .os-donut__legend { flex: 0 0 447px; gap: 24px; margin-bottom: 52px; }
+.odf__body--donut .os-donut__row { grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 32px; font-size: 32px; line-height: 1.3; }
+.odf__body--donut .os-donut__dot { width: 32px; height: 32px; }
+.odf__body--donut .os-donut__value { font-size: 54px; font-weight: 600; }
+.odf__body--donut .os-donut__label { font-size: 36px; color: var(--text-primary); }
+
+/* line chart */
+.odf__body--line-chart { padding: 36px 44px 28px 30px; }
+.odf__body--line-chart .os-linechart { margin-top: 0; }
+.odf__body--line-chart .os-linechart__axis { font-size: 21px; }
+
+/* table */
+.odf__body--table { padding: 34px 44px 30px; }
+.odf__body--table .odl-table { margin-top: 0; font-size: 24px; }
+.odf__body--table .odl-table td { padding: 14px 20px 14px 0; }
+.odf__body--table .os-badge { height: 36px; padding: 0 20px; border-radius: 18px; font-size: 22px; }
+
+/* single KPI card */
+.odf__body--kpi { display: grid; place-items: center; padding: 40px 80px; }
+.odf-kpi.os-kpi { width: min(640px, 100%); padding: 34px 34px 38px 48px; }
+.odf-kpi .os-kpi__label { font-size: 32px; }
+.odf-kpi .os-kpi__value { margin-top: 10px; font-size: 112px; line-height: 1; }
+.odf-kpi .os-kpi__tile { width: 116px; height: 116px; margin-top: 4px; border-radius: 16px; }
+.odf-kpi .os-kpi__tile svg { width: 62px; height: 62px; }

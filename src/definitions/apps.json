@@ -1,0 +1,953 @@
+{
+  "defaultRoute": "/pulse",
+  "apps": [
+    {
+      "id": "pulse",
+      "labelKey": "apps.pulse",
+      "icon": "pulse",
+      "route": "/pulse",
+      "brandIcon": "pulse-brand",
+      "tabs": [
+        {
+          "id": "overview",
+          "labelKey": "pulse.tab.overview",
+          "icon": "crosshair",
+          "route": "/pulse/overview",
+          "defaultOpen": true
+        },
+        {
+          "id": "findings",
+          "labelKey": "pulse.tab.findings",
+          "icon": "target",
+          "route": "/pulse/findings",
+          "titleKey": "pulse.findings.title",
+          "source": "pulse-findings",
+          "layout": [
+            {
+              "kind": "kpis",
+              "source": "kpis"
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 1fr)",
+              "widgets": [
+                {
+                  "id": "findings",
+                  "type": "table",
+                  "titleKey": "findings.table.title",
+                  "source": "findings",
+                  "options": {
+                    "search": {
+                      "fields": [
+                        "id",
+                        "title",
+                        "asset"
+                      ],
+                      "labelKey": "findings.search.label",
+                      "placeholderKey": "findings.search.placeholder"
+                    },
+                    "filters": [
+                      {
+                        "field": "severity",
+                        "labelKey": "findings.filter.severity",
+                        "allKey": "findings.filter.allSeverities",
+                        "labelPrefix": "severity.",
+                        "values": [
+                          "critical",
+                          "high",
+                          "medium",
+                          "low"
+                        ]
+                      },
+                      {
+                        "field": "status",
+                        "labelKey": "findings.filter.status",
+                        "allKey": "findings.filter.allStatuses",
+                        "labelPrefix": "status.",
+                        "values": [
+                          "open",
+                          "acknowledged",
+                          "resolved"
+                        ]
+                      },
+                      {
+                        "field": "environment",
+                        "labelKey": "findings.filter.environment",
+                        "allKey": "findings.filter.allEnvironments"
+                      }
+                    ],
+                    "rowLink": {
+                      "objectType": "finding",
+                      "idField": "id"
+                    },
+                    "reference": {
+                      "objectType": "finding",
+                      "idField": "id",
+                      "summary": [
+                        {
+                          "field": "title"
+                        },
+                        {
+                          "field": "asset"
+                        },
+                        {
+                          "field": "severity",
+                          "labelPrefix": "severity."
+                        },
+                        {
+                          "field": "time",
+                          "dayField": "day"
+                        }
+                      ]
+                    },
+                    "emptyKey": "findings.empty",
+                    "columns": [
+                      {
+                        "key": "id",
+                        "headerKey": "findings.col.id",
+                        "kind": "object-link",
+                        "field": "id",
+                        "objectType": "finding",
+                        "width": "13%"
+                      },
+                      {
+                        "key": "title",
+                        "headerKey": "findings.col.title",
+                        "kind": "text",
+                        "field": "title",
+                        "width": "25%"
+                      },
+                      {
+                        "key": "asset",
+                        "headerKey": "findings.col.asset",
+                        "kind": "object-link",
+                        "field": "asset",
+                        "objectType": "asset",
+                        "iconField": "assetIcon",
+                        "width": "14%"
+                      },
+                      {
+                        "key": "environment",
+                        "headerKey": "findings.col.environment",
+                        "kind": "text",
+                        "field": "environment",
+                        "width": "11%"
+                      },
+                      {
+                        "key": "severity",
+                        "headerKey": "findings.col.severity",
+                        "kind": "badge",
+                        "field": "severity",
+                        "labelPrefix": "severity.",
+                        "tones": {
+                          "critical": "critical",
+                          "high": "high",
+                          "medium": "medium",
+                          "low": "low"
+                        },
+                        "width": "10%"
+                      },
+                      {
+                        "key": "status",
+                        "headerKey": "findings.col.status",
+                        "kind": "status-dot",
+                        "field": "status",
+                        "labelPrefix": "status.",
+                        "tones": {
+                          "open": "info",
+                          "acknowledged": "medium",
+                          "resolved": "success"
+                        },
+                        "width": "13%"
+                      },
+                      {
+                        "key": "detected",
+                        "headerKey": "findings.col.detected",
+                        "kind": "day-time",
+                        "field": "time",
+                        "dayField": "day"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "defaultOpen": true
+        },
+        {
+          "id": "risks",
+          "labelKey": "pulse.tab.risks",
+          "icon": "shield",
+          "route": "/pulse/risks",
+          "titleKey": "pulse.risks.title",
+          "source": "pulse-risks",
+          "layout": [
+            {
+              "kind": "kpis",
+              "source": "kpis"
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 571fr) minmax(0, 965fr)",
+              "widgets": [
+                {
+                  "id": "matrix",
+                  "type": "risk-matrix",
+                  "titleKey": "risks.matrix.title",
+                  "source": "risks",
+                  "options": {
+                    "likelihoodField": "likelihood",
+                    "impactField": "impact",
+                    "idField": "id",
+                    "size": 5,
+                    "bands": [
+                      {
+                        "min": 15,
+                        "tone": "critical"
+                      },
+                      {
+                        "min": 10,
+                        "tone": "high"
+                      },
+                      {
+                        "min": 5,
+                        "tone": "medium"
+                      },
+                      {
+                        "min": 0,
+                        "tone": "low"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "exposure",
+                  "type": "line-chart",
+                  "titleKey": "risks.exposure.title",
+                  "source": "exposure",
+                  "options": {
+                    "xLabelAlign": "center",
+                    "yAxisLine": true,
+                    "strokeWidth": 3,
+                    "height": 300,
+                    "gutter": 60
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 1fr)",
+              "widgets": [
+                {
+                  "id": "risks",
+                  "type": "table",
+                  "titleKey": "risks.table.title",
+                  "source": "risks",
+                  "options": {
+                    "filters": [
+                      {
+                        "field": "level",
+                        "labelKey": "risks.filter.level",
+                        "allKey": "risks.filter.allLevels",
+                        "labelPrefix": "risk.level.",
+                        "values": [
+                          "elevated",
+                          "watch",
+                          "accepted"
+                        ]
+                      }
+                    ],
+                    "rowLink": {
+                      "objectType": "risk",
+                      "idField": "id"
+                    },
+                    "reference": {
+                      "objectType": "risk",
+                      "idField": "id",
+                      "summary": [
+                        {
+                          "field": "title"
+                        },
+                        {
+                          "field": "score",
+                          "templateKey": "reference.score"
+                        },
+                        {
+                          "field": "level",
+                          "labelPrefix": "risk.level."
+                        },
+                        {
+                          "field": "owner"
+                        }
+                      ]
+                    },
+                    "emptyKey": "risks.empty",
+                    "columns": [
+                      {
+                        "key": "id",
+                        "headerKey": "risks.col.id",
+                        "kind": "object-link",
+                        "field": "id",
+                        "objectType": "risk",
+                        "width": "13%"
+                      },
+                      {
+                        "key": "title",
+                        "headerKey": "risks.col.title",
+                        "kind": "text",
+                        "field": "title",
+                        "width": "25%"
+                      },
+                      {
+                        "key": "assets",
+                        "headerKey": "risks.col.assets",
+                        "kind": "text",
+                        "field": "assets",
+                        "width": "18%"
+                      },
+                      {
+                        "key": "score",
+                        "headerKey": "risks.col.score",
+                        "kind": "status-dot",
+                        "field": "score",
+                        "toneField": "scoreTone",
+                        "width": "8%"
+                      },
+                      {
+                        "key": "level",
+                        "headerKey": "risks.col.level",
+                        "kind": "badge",
+                        "field": "level",
+                        "labelPrefix": "risk.level.",
+                        "tones": {
+                          "elevated": "high",
+                          "watch": "medium",
+                          "accepted": "neutral"
+                        },
+                        "width": "11%"
+                      },
+                      {
+                        "key": "owner",
+                        "headerKey": "risks.col.owner",
+                        "kind": "text",
+                        "field": "owner",
+                        "width": "14%"
+                      },
+                      {
+                        "key": "trend",
+                        "headerKey": "risks.col.trend",
+                        "kind": "status-icon",
+                        "field": "trend",
+                        "labelPrefix": "trend.",
+                        "icons": {
+                          "rising": {
+                            "icon": "arrow-up",
+                            "tone": "critical"
+                          },
+                          "steady": {
+                            "icon": "arrow-right",
+                            "tone": "soft"
+                          },
+                          "falling": {
+                            "icon": "arrow-down",
+                            "tone": "success"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "defaultOpen": true
+        },
+        {
+          "id": "impact",
+          "labelKey": "pulse.tab.impact",
+          "icon": "nodes",
+          "route": "/pulse/impact",
+          "titleKey": "pulse.impact.title",
+          "source": "pulse-impact",
+          "layout": [
+            {
+              "kind": "kpis",
+              "source": "kpis"
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 965fr) minmax(0, 571fr)",
+              "widgets": [
+                {
+                  "id": "services",
+                  "type": "table",
+                  "titleKey": "impact.services.title",
+                  "source": "services",
+                  "options": {
+                    "columns": [
+                      {
+                        "key": "name",
+                        "headerKey": "impact.col.service",
+                        "kind": "icon-text",
+                        "field": "name",
+                        "iconField": "icon",
+                        "width": "34%"
+                      },
+                      {
+                        "key": "area",
+                        "headerKey": "impact.col.area",
+                        "kind": "text",
+                        "field": "area",
+                        "width": "25%"
+                      },
+                      {
+                        "key": "health",
+                        "headerKey": "impact.col.health",
+                        "kind": "badge",
+                        "field": "health",
+                        "labelPrefix": "health.",
+                        "tones": {
+                          "healthy": "success",
+                          "degraded": "medium",
+                          "at-risk": "medium",
+                          "critical": "critical"
+                        },
+                        "width": "20%"
+                      },
+                      {
+                        "key": "dependencies",
+                        "headerKey": "impact.col.dependencies",
+                        "kind": "template",
+                        "field": "dependencies",
+                        "templateKey": "impact.dependencies"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "by-environment",
+                  "type": "bar-list",
+                  "titleKey": "impact.byEnvironment.title",
+                  "source": "byEnvironment",
+                  "options": {
+                    "labelWidth": 150
+                  }
+                }
+              ]
+            }
+          ],
+          "defaultOpen": true
+        },
+        {
+          "id": "decisions",
+          "labelKey": "pulse.tab.decisions",
+          "icon": "check-circle",
+          "route": "/pulse/decisions",
+          "titleKey": "pulse.decisions.title",
+          "source": "pulse-decisions",
+          "layout": [
+            {
+              "kind": "kpis",
+              "source": "kpis"
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 1fr)",
+              "widgets": [
+                {
+                  "id": "queue",
+                  "type": "table",
+                  "titleKey": "decisions.queue.title",
+                  "source": "queue",
+                  "options": {
+                    "rowLink": {
+                      "objectType": "decision",
+                      "idField": "id"
+                    },
+                    "reference": {
+                      "objectType": "decision",
+                      "idField": "id",
+                      "summary": [
+                        {
+                          "field": "action"
+                        },
+                        {
+                          "field": "finding"
+                        },
+                        {
+                          "field": "status",
+                          "labelPrefix": "decision.status."
+                        },
+                        {
+                          "field": "time",
+                          "dayField": "day"
+                        }
+                      ]
+                    },
+                    "columns": [
+                      {
+                        "key": "id",
+                        "headerKey": "decisions.col.id",
+                        "kind": "object-link",
+                        "field": "id",
+                        "objectType": "decision",
+                        "width": "12%"
+                      },
+                      {
+                        "key": "finding",
+                        "headerKey": "decisions.col.finding",
+                        "kind": "object-link",
+                        "field": "finding",
+                        "objectType": "finding",
+                        "width": "12%"
+                      },
+                      {
+                        "key": "action",
+                        "headerKey": "decisions.col.action",
+                        "kind": "text",
+                        "field": "action",
+                        "width": "25%"
+                      },
+                      {
+                        "key": "requestedBy",
+                        "headerKey": "decisions.col.requestedBy",
+                        "kind": "icon-text",
+                        "field": "requestedBy",
+                        "iconField": "requesterIcon",
+                        "width": "13%"
+                      },
+                      {
+                        "key": "requested",
+                        "headerKey": "decisions.col.requested",
+                        "kind": "day-time",
+                        "field": "time",
+                        "dayField": "day",
+                        "width": "10%"
+                      },
+                      {
+                        "key": "status",
+                        "headerKey": "decisions.col.status",
+                        "kind": "badge",
+                        "field": "status",
+                        "labelPrefix": "decision.status.",
+                        "tones": {
+                          "pending": "medium",
+                          "approved": "success",
+                          "rejected": "critical"
+                        },
+                        "width": "9%"
+                      },
+                      {
+                        "key": "actions",
+                        "headerKey": "decisions.col.actions",
+                        "kind": "row-actions",
+                        "field": "status",
+                        "when": "pending",
+                        "actions": [
+                          {
+                            "id": "approve",
+                            "labelKey": "decisions.action.approve",
+                            "value": "approved",
+                            "icon": "check",
+                            "tone": "success",
+                            "toastKey": "decisions.toast.approved"
+                          },
+                          {
+                            "id": "reject",
+                            "labelKey": "decisions.action.reject",
+                            "value": "rejected",
+                            "icon": "close",
+                            "tone": "critical",
+                            "toastKey": "decisions.toast.rejected"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 1fr)",
+              "widgets": [
+                {
+                  "id": "history",
+                  "type": "table",
+                  "titleKey": "decisions.history.title",
+                  "source": "history",
+                  "options": {
+                    "rowLink": {
+                      "objectType": "decision",
+                      "idField": "id"
+                    },
+                    "reference": {
+                      "objectType": "decision",
+                      "idField": "id",
+                      "summary": [
+                        {
+                          "field": "action"
+                        },
+                        {
+                          "field": "finding"
+                        },
+                        {
+                          "field": "status",
+                          "labelPrefix": "decision.status."
+                        },
+                        {
+                          "field": "time",
+                          "dayField": "day"
+                        }
+                      ]
+                    },
+                    "columns": [
+                      {
+                        "key": "id",
+                        "headerKey": "decisions.col.id",
+                        "kind": "object-link",
+                        "field": "id",
+                        "objectType": "decision",
+                        "width": "12%"
+                      },
+                      {
+                        "key": "finding",
+                        "headerKey": "decisions.col.finding",
+                        "kind": "object-link",
+                        "field": "finding",
+                        "objectType": "finding",
+                        "width": "12%"
+                      },
+                      {
+                        "key": "action",
+                        "headerKey": "decisions.col.action",
+                        "kind": "text",
+                        "field": "action",
+                        "width": "30%"
+                      },
+                      {
+                        "key": "decidedBy",
+                        "headerKey": "decisions.col.decidedBy",
+                        "kind": "text",
+                        "field": "decidedBy",
+                        "width": "14%"
+                      },
+                      {
+                        "key": "outcome",
+                        "headerKey": "decisions.col.outcome",
+                        "kind": "badge",
+                        "field": "status",
+                        "labelPrefix": "decision.status.",
+                        "tones": {
+                          "pending": "medium",
+                          "approved": "success",
+                          "rejected": "critical"
+                        },
+                        "width": "12%"
+                      },
+                      {
+                        "key": "decided",
+                        "headerKey": "decisions.col.decided",
+                        "kind": "day-time",
+                        "field": "decidedTime",
+                        "dayField": "decidedDay"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "defaultOpen": true
+        },
+        {
+          "id": "timeline",
+          "labelKey": "pulse.tab.timeline",
+          "icon": "clock",
+          "route": "/pulse/timeline",
+          "defaultOpen": false,
+          "titleKey": "pulse.timeline.title",
+          "source": "pulse-timeline",
+          "layout": [
+            {
+              "kind": "kpis",
+              "source": "kpis"
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 1fr)",
+              "widgets": [
+                {
+                  "id": "events",
+                  "type": "table",
+                  "titleKey": "timeline.table.title",
+                  "source": "events",
+                  "options": {
+                    "search": {
+                      "fields": [
+                        "description",
+                        "objectId",
+                        "actor"
+                      ],
+                      "labelKey": "timeline.search.label",
+                      "placeholderKey": "timeline.search.placeholder"
+                    },
+                    "filters": [
+                      {
+                        "field": "kind",
+                        "labelKey": "timeline.filter.kind",
+                        "allKey": "timeline.filter.allKinds",
+                        "labelPrefix": "timeline.event.",
+                        "values": [
+                          "finding-detected",
+                          "decision-requested",
+                          "decision-approved",
+                          "decision-rejected",
+                          "risk-updated",
+                          "asset-changed"
+                        ]
+                      },
+                      {
+                        "field": "type",
+                        "labelKey": "timeline.filter.type",
+                        "allKey": "timeline.filter.allTypes",
+                        "labelPrefix": "objectType.",
+                        "values": [
+                          "finding",
+                          "decision",
+                          "risk",
+                          "asset"
+                        ]
+                      }
+                    ],
+                    "rowLink": {
+                      "typeField": "type",
+                      "idField": "objectId"
+                    },
+                    "reference": {
+                      "typeField": "type",
+                      "idField": "objectId",
+                      "summary": [
+                        {
+                          "field": "kind",
+                          "labelPrefix": "timeline.event."
+                        },
+                        {
+                          "field": "description"
+                        },
+                        {
+                          "field": "time",
+                          "dayField": "day"
+                        }
+                      ]
+                    },
+                    "emptyKey": "timeline.empty",
+                    "columns": [
+                      {
+                        "key": "when",
+                        "headerKey": "timeline.col.when",
+                        "kind": "day-time",
+                        "field": "time",
+                        "dayField": "day",
+                        "width": "14%"
+                      },
+                      {
+                        "key": "kind",
+                        "headerKey": "timeline.col.event",
+                        "kind": "status-icon",
+                        "field": "kind",
+                        "labelPrefix": "timeline.event.",
+                        "icons": {
+                          "finding-detected": {
+                            "icon": "target",
+                            "tone": "high"
+                          },
+                          "decision-requested": {
+                            "icon": "clock",
+                            "tone": "info"
+                          },
+                          "decision-approved": {
+                            "icon": "check-circle",
+                            "tone": "success"
+                          },
+                          "decision-rejected": {
+                            "icon": "close",
+                            "tone": "critical"
+                          },
+                          "risk-updated": {
+                            "icon": "shield",
+                            "tone": "medium"
+                          },
+                          "asset-changed": {
+                            "icon": "refresh",
+                            "tone": "soft"
+                          }
+                        },
+                        "width": "19%"
+                      },
+                      {
+                        "key": "description",
+                        "headerKey": "timeline.col.description",
+                        "kind": "text",
+                        "field": "description",
+                        "width": "33%"
+                      },
+                      {
+                        "key": "object",
+                        "headerKey": "timeline.col.object",
+                        "kind": "object-link",
+                        "field": "objectId",
+                        "typeField": "type",
+                        "width": "16%"
+                      },
+                      {
+                        "key": "actor",
+                        "headerKey": "timeline.col.actor",
+                        "kind": "text",
+                        "field": "actor"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "watchlist",
+          "labelKey": "pulse.tab.watchlist",
+          "icon": "eye",
+          "route": "/pulse/watchlist",
+          "defaultOpen": false,
+          "titleKey": "pulse.watchlist.title",
+          "source": "pulse-watchlist",
+          "layout": [
+            {
+              "kind": "kpis",
+              "source": "kpis"
+            },
+            {
+              "kind": "widgets",
+              "columns": "minmax(0, 1fr)",
+              "widgets": [
+                {
+                  "id": "pinned",
+                  "type": "table",
+                  "titleKey": "watchlist.table.title",
+                  "source": "pinned",
+                  "options": {
+                    "filters": [
+                      {
+                        "field": "type",
+                        "labelKey": "watchlist.filter.type",
+                        "allKey": "watchlist.filter.allTypes",
+                        "labelPrefix": "objectType.",
+                        "values": [
+                          "asset",
+                          "finding",
+                          "risk",
+                          "decision"
+                        ]
+                      }
+                    ],
+                    "rowLink": {
+                      "typeField": "type",
+                      "idField": "objectId"
+                    },
+                    "reference": {
+                      "typeField": "type",
+                      "idField": "objectId",
+                      "summary": [
+                        {
+                          "field": "title"
+                        },
+                        {
+                          "field": "status",
+                          "labelPrefix": "watchlist.status."
+                        }
+                      ]
+                    },
+                    "emptyKey": "watchlist.empty",
+                    "columns": [
+                      {
+                        "key": "object",
+                        "headerKey": "watchlist.col.object",
+                        "kind": "object-link",
+                        "field": "objectId",
+                        "typeField": "type",
+                        "width": "16%"
+                      },
+                      {
+                        "key": "type",
+                        "headerKey": "watchlist.col.type",
+                        "kind": "label",
+                        "field": "type",
+                        "labelPrefix": "objectType.",
+                        "width": "10%"
+                      },
+                      {
+                        "key": "title",
+                        "headerKey": "watchlist.col.title",
+                        "kind": "text",
+                        "field": "title",
+                        "width": "26%"
+                      },
+                      {
+                        "key": "status",
+                        "headerKey": "watchlist.col.status",
+                        "kind": "badge",
+                        "field": "status",
+                        "labelPrefix": "watchlist.status.",
+                        "tones": {
+                          "open": "info",
+                          "pending": "medium",
+                          "elevated": "high",
+                          "degraded": "medium",
+                          "critical": "critical",
+                          "healthy": "success"
+                        },
+                        "width": "11%"
+                      },
+                      {
+                        "key": "note",
+                        "headerKey": "watchlist.col.note",
+                        "kind": "text",
+                        "field": "note",
+                        "width": "24%"
+                      },
+                      {
+                        "key": "changed",
+                        "headerKey": "watchlist.col.changed",
+                        "kind": "day-time",
+                        "field": "time",
+                        "dayField": "day"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "labelKey": "apps.investigate",
+      "icon": "target",
+      "route": "/investigate",
+      "brandIcon": "pulse-brand",
+      "tabs": []
+    },
+    {
+      "id": "explore",
+      "labelKey": "apps.explore",
+      "icon": "nodes",
+      "route": "/explore",
+      "brandIcon": "pulse-brand",
+      "tabs": []
+    }
+  ]
+}

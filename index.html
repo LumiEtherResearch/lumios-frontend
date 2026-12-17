@@ -1,27 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="charcoal-dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#131825" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem("lumios.theme");
+        if (t === "platinum-light" || t === "sapphire-light" || t === "charcoal-dark")
+          document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
     <meta
       name="description"
-      content="refine | Build your React-based CRUD applications, without constraints."
+      content="LumiOS — Operational Intelligence"
     />
-    <meta
-      data-rh="true"
-      property="og:image"
-      content="https://refine.dev/img/refine_social.png"
-    />
-    <meta
-      data-rh="true"
-      name="twitter:image"
-      content="https://refine.dev/img/refine_social.png"
-    />
-    <title>
-      Refine - Build your React-based CRUD applications, without constraints.
-    </title>
+    <title>LumiOS</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

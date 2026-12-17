@@ -1,0 +1,120 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--page-bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[data-focus-visible] {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.app-loading {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+/* ── Tone helpers (data colours come from theme tokens) ── */
+.tone-text--neutral { color: var(--tone-neutral); }
+.tone-text--soft { color: var(--tone-soft); }
+.tone-text--purple { color: var(--tone-purple); }
+.tone-text--info { color: var(--tone-info); }
+.tone-text--success { color: var(--tone-success); }
+.tone-text--low { color: var(--tone-low); }
+.tone-text--medium { color: var(--tone-medium); }
+.tone-text--high { color: var(--tone-high); }
+.tone-text--critical { color: var(--tone-critical); }
+
+.tone-text-strong--low { color: var(--tone-low); }
+.tone-text-strong--medium { color: var(--tone-medium); }
+.tone-text-strong--high { color: var(--tone-high-text); }
+.tone-text-strong--critical { color: var(--tone-critical-text); }
+
+.tone-bg--neutral { background: var(--tone-neutral); }
+.tone-bg--soft { background: var(--tone-soft); }
+.tone-bg--purple { background: var(--tone-purple); }
+.tone-bg--info { background: var(--tone-info); }
+.tone-bg--success { background: var(--tone-success); }
+.tone-bg--low { background: var(--tone-low); }
+.tone-bg--medium { background: var(--tone-medium); }
+.tone-bg--high { background: var(--tone-high); }
+.tone-bg--critical { background: var(--tone-critical); }
+
+.tone-stroke--neutral { stroke: var(--tone-neutral); }
+.tone-stroke--soft { stroke: var(--tone-soft); }
+.tone-stroke--purple { stroke: var(--tone-purple); }
+.tone-stroke--info { stroke: var(--tone-info); }
+.tone-stroke--success { stroke: var(--tone-success); }
+.tone-stroke--low { stroke: var(--tone-low); }
+.tone-stroke--medium { stroke: var(--tone-medium); }
+.tone-stroke--high { stroke: var(--tone-high); }
+.tone-stroke--critical { stroke: var(--tone-critical); }
+
+.tone-fill--neutral { fill: var(--tone-neutral); }
+.tone-fill--soft { fill: var(--tone-soft); }
+.tone-fill--purple { fill: var(--tone-purple); }
+.tone-fill--info { fill: var(--tone-info); }
+.tone-fill--success { fill: var(--tone-success); }
+.tone-fill--low { fill: var(--tone-low); }
+.tone-fill--medium { fill: var(--tone-medium); }
+.tone-fill--high { fill: var(--tone-high); }
+.tone-fill--critical { fill: var(--tone-critical); }
+
+/* gradient stops (SVG) */
+.tone-stop--neutral { stop-color: var(--tone-neutral); }
+.tone-stop--soft { stop-color: var(--tone-soft); }
+.tone-stop--info { stop-color: var(--tone-info); }
+.tone-stop--success { stop-color: var(--tone-success); }
+.tone-stop--low { stop-color: var(--tone-low); }
+.tone-stop--medium { stop-color: var(--tone-medium); }
+.tone-stop--high { stop-color: var(--tone-high); }
+.tone-stop--critical { stop-color: var(--tone-critical); }
+.tone-stop--purple { stop-color: var(--tone-purple); }

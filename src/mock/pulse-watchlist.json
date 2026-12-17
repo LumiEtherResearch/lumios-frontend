@@ -1,0 +1,87 @@
+{
+  "kpis": [
+    {
+      "id": "pinned",
+      "labelKey": "watchlist.kpi.pinned",
+      "value": 6,
+      "icon": "eye",
+      "tone": "info"
+    },
+    {
+      "id": "attention",
+      "labelKey": "watchlist.kpi.attention",
+      "value": 3,
+      "icon": "alert",
+      "tone": "high"
+    },
+    {
+      "id": "changed",
+      "labelKey": "watchlist.kpi.changed",
+      "value": 6,
+      "icon": "refresh",
+      "tone": "medium"
+    }
+  ],
+  "pinned": [
+    {
+      "id": "asset:DB-PRD-002",
+      "type": "asset",
+      "objectId": "DB-PRD-002",
+      "title": "Orders Postgres primary",
+      "status": "degraded",
+      "note": "Primary for checkout; watch during failover",
+      "day": "today",
+      "time": "11:52"
+    },
+    {
+      "id": "finding:FND-2026-0142",
+      "type": "finding",
+      "objectId": "FND-2026-0142",
+      "title": "Database response degradation",
+      "status": "open",
+      "note": "Linked to pending failover decision",
+      "day": "today",
+      "time": "11:47"
+    },
+    {
+      "id": "risk:RSK-2026-0031",
+      "type": "risk",
+      "objectId": "RSK-2026-0031",
+      "title": "Order database saturation during peak",
+      "status": "elevated",
+      "note": "Peak season capacity review",
+      "day": "today",
+      "time": "09:14"
+    },
+    {
+      "id": "decision:DEC-2026-0088",
+      "type": "decision",
+      "objectId": "DEC-2026-0088",
+      "title": "Fail over read traffic to DB-RPL-003",
+      "status": "pending",
+      "note": "Awaiting operator approval",
+      "day": "today",
+      "time": "11:52"
+    },
+    {
+      "id": "asset:NET-FW-004",
+      "type": "asset",
+      "objectId": "NET-FW-004",
+      "title": "Edge firewall 04",
+      "status": "degraded",
+      "note": "Single path for distribution",
+      "day": "today",
+      "time": "10:32"
+    },
+    {
+      "id": "finding:FND-2026-0140",
+      "type": "finding",
+      "objectId": "FND-2026-0140",
+      "title": "Replication lag above threshold",
+      "status": "open",
+      "note": "Replication lag trending up",
+      "day": "today",
+      "time": "09:58"
+    }
+  ]
+}

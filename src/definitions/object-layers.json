@@ -1,0 +1,1112 @@
+{
+  "sharedLayouts": {
+    "details": [
+      {
+        "kind": "widgets",
+        "columns": "minmax(0, 2fr) minmax(0, 1fr)",
+        "widgets": [
+          {
+            "id": "attributes",
+            "type": "attributes",
+            "titleKey": "details.attributes.title",
+            "source": "attributes",
+            "options": {
+              "columns": 2,
+              "fields": [
+                {
+                  "key": "id",
+                  "labelKey": "attr.id",
+                  "kind": "text",
+                  "field": "id"
+                },
+                {
+                  "key": "name",
+                  "labelKey": "attr.name",
+                  "kind": "text",
+                  "field": "name"
+                },
+                {
+                  "key": "kind",
+                  "labelKey": "attr.type",
+                  "kind": "label",
+                  "field": "kind",
+                  "labelPrefix": "objectKind."
+                },
+                {
+                  "key": "environment",
+                  "labelKey": "attr.environment",
+                  "kind": "text",
+                  "field": "environment"
+                },
+                {
+                  "key": "owner",
+                  "labelKey": "attr.owner",
+                  "kind": "text",
+                  "field": "owner"
+                },
+                {
+                  "key": "sourceSystem",
+                  "labelKey": "attr.sourceSystem",
+                  "kind": "text",
+                  "field": "sourceSystem"
+                },
+                {
+                  "key": "firstSeen",
+                  "labelKey": "attr.firstSeen",
+                  "kind": "day-time",
+                  "field": "firstSeenTime",
+                  "dayField": "firstSeenDay"
+                },
+                {
+                  "key": "lastUpdated",
+                  "labelKey": "attr.lastUpdated",
+                  "kind": "day-time",
+                  "field": "lastUpdatedTime",
+                  "dayField": "lastUpdatedDay"
+                }
+              ]
+            }
+          },
+          {
+            "id": "tags",
+            "type": "tags",
+            "titleKey": "details.tags.title",
+            "source": "tags"
+          }
+        ]
+      }
+    ],
+    "analysis": [
+      {
+        "kind": "widgets",
+        "columns": "minmax(0, 965fr) minmax(0, 571fr)",
+        "widgets": [
+          {
+            "id": "change-rate",
+            "type": "line-chart",
+            "titleKey": "analysis.changeRate.title",
+            "source": "changeRate",
+            "options": {
+              "xLabelAlign": "center",
+              "yAxisLine": true,
+              "height": 210,
+              "gutter": 70
+            }
+          },
+          {
+            "id": "health",
+            "type": "donut",
+            "titleKey": "analysis.health.title",
+            "source": "health",
+            "options": {
+              "centerLabelKey": "analysis.health.center"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "widgets",
+        "columns": "minmax(0, 1fr)",
+        "widgets": [
+          {
+            "id": "contributors",
+            "type": "bar-list",
+            "titleKey": "analysis.contributors.title",
+            "source": "contributors",
+            "options": {
+              "labelWidth": 170
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "kind": "widgets",
+        "columns": "minmax(0, 1fr)",
+        "widgets": [
+          {
+            "id": "graph",
+            "type": "relationship-graph",
+            "titleKey": "relationships.graph.title",
+            "source": "relationships",
+            "options": {
+              "relationPrefix": "relation.",
+              "kindPrefix": "objectKind."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "widgets",
+        "columns": "minmax(0, 1fr)",
+        "widgets": [
+          {
+            "id": "relationship-table",
+            "type": "table",
+            "titleKey": "relationships.table.title",
+            "source": "relationships.edges",
+            "options": {
+              "rowLink": {
+                "typeField": "otherType",
+                "idField": "otherId"
+              },
+              "reference": {
+                "typeField": "otherType",
+                "idField": "otherId",
+                "summary": [
+                  {
+                    "field": "fromLabel"
+                  },
+                  {
+                    "field": "relation",
+                    "labelPrefix": "relation."
+                  },
+                  {
+                    "field": "toLabel"
+                  }
+                ]
+              },
+              "columns": [
+                {
+                  "key": "from",
+                  "headerKey": "relationships.col.from",
+                  "kind": "object-link",
+                  "field": "fromLabel",
+                  "typeField": "fromType",
+                  "idField": "fromId",
+                  "width": "34%"
+                },
+                {
+                  "key": "relation",
+                  "headerKey": "relationships.col.relation",
+                  "kind": "label",
+                  "field": "relation",
+                  "labelPrefix": "relation.",
+                  "width": "28%"
+                },
+                {
+                  "key": "to",
+                  "headerKey": "relationships.col.to",
+                  "kind": "object-link",
+                  "field": "toLabel",
+                  "typeField": "toType",
+                  "idField": "toId"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "widgets",
+        "columns": "minmax(0, 1fr)",
+        "widgets": [
+          {
+            "id": "evidence",
+            "type": "table",
+            "titleKey": "evidence.title",
+            "source": "evidence",
+            "options": {
+              "filters": [
+                {
+                  "field": "source",
+                  "labelKey": "evidence.filter.source",
+                  "allKey": "evidence.filter.allSources",
+                  "labelPrefix": "source.",
+                  "values": [
+                    "zabbix",
+                    "opentelemetry",
+                    "postgres"
+                  ]
+                }
+              ],
+              "emptyKey": "evidence.empty",
+              "columns": [
+                {
+                  "key": "source",
+                  "headerKey": "evidence.col.source",
+                  "kind": "badge",
+                  "field": "source",
+                  "labelPrefix": "source.",
+                  "tones": {
+                    "zabbix": "info",
+                    "opentelemetry": "purple",
+                    "postgres": "success"
+                  },
+                  "width": "18%"
+                },
+                {
+                  "key": "signal",
+                  "headerKey": "evidence.col.signal",
+                  "kind": "text",
+                  "field": "signal",
+                  "width": "34%"
+                },
+                {
+                  "key": "value",
+                  "headerKey": "evidence.col.value",
+                  "kind": "text",
+                  "field": "value",
+                  "width": "15%"
+                },
+                {
+                  "key": "time",
+                  "headerKey": "evidence.col.time",
+                  "kind": "day-time",
+                  "field": "time",
+                  "dayField": "day",
+                  "width": "17%"
+                },
+                {
+                  "key": "raw",
+                  "headerKey": "evidence.col.raw",
+                  "kind": "link-button",
+                  "labelKey": "evidence.viewRaw",
+                  "toastKey": "evidence.rawUnavailable"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "kind": "widgets",
+        "columns": "minmax(0, 1fr)",
+        "widgets": [
+          {
+            "id": "history",
+            "type": "timeline",
+            "titleKey": "history.title",
+            "source": "history",
+            "options": {
+              "labelPrefix": "history.event.",
+              "events": {
+                "registered": {
+                  "icon": "arrow-up",
+                  "tone": "success"
+                },
+                "config-changed": {
+                  "icon": "refresh",
+                  "tone": "soft"
+                },
+                "health-degraded": {
+                  "icon": "arrow-down",
+                  "tone": "critical"
+                },
+                "finding-opened": {
+                  "icon": "target",
+                  "tone": "high"
+                },
+                "acknowledged": {
+                  "icon": "check",
+                  "tone": "info"
+                },
+                "risk-raised": {
+                  "icon": "shield",
+                  "tone": "high"
+                },
+                "decision-requested": {
+                  "icon": "clock",
+                  "tone": "medium"
+                },
+                "decision-approved": {
+                  "icon": "check-circle",
+                  "tone": "success"
+                },
+                "decision-rejected": {
+                  "icon": "close",
+                  "tone": "critical"
+                },
+                "resolved": {
+                  "icon": "check-circle",
+                  "tone": "success"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "types": {
+    "asset-group": {
+      "icon": "layers",
+      "subtitleKey": "objectLayer.subtitle",
+      "tabs": [
+        {
+          "id": "overview",
+          "labelKey": "objectLayer.tab.overview",
+          "icon": "target"
+        },
+        {
+          "id": "details",
+          "labelKey": "objectLayer.tab.details",
+          "icon": "list"
+        },
+        {
+          "id": "analysis",
+          "labelKey": "objectLayer.tab.analysis",
+          "icon": "chart-line"
+        },
+        {
+          "id": "relationships",
+          "labelKey": "objectLayer.tab.relationships",
+          "icon": "nodes"
+        },
+        {
+          "id": "evidence",
+          "labelKey": "objectLayer.tab.evidence",
+          "icon": "layers"
+        },
+        {
+          "id": "history",
+          "labelKey": "objectLayer.tab.history",
+          "icon": "clock"
+        }
+      ],
+      "reference": {
+        "summary": [
+          {
+            "field": "name"
+          },
+          {
+            "field": "environment"
+          }
+        ]
+      },
+      "layouts": {
+        "overview": [
+          {
+            "kind": "kpis",
+            "source": "kpis"
+          },
+          {
+            "kind": "widgets",
+            "columns": "minmax(0, 965fr) minmax(0, 571fr)",
+            "widgets": [
+              {
+                "id": "trend",
+                "type": "line-chart",
+                "titleKey": "assets.trend.title",
+                "source": "trend",
+                "options": {
+                  "area": true,
+                  "xLabelAlign": "center",
+                  "yAxisLine": true,
+                  "strokeWidth": 4,
+                  "height": 178,
+                  "gutter": 89
+                }
+              },
+              {
+                "id": "distribution",
+                "type": "donut",
+                "titleKey": "assets.distribution.title",
+                "source": "distribution",
+                "options": {
+                  "centerLabelKey": "assets.distribution.center"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "widgets",
+            "columns": "minmax(0, 1fr)",
+            "widgets": [
+              {
+                "id": "changes",
+                "type": "table",
+                "titleKey": "assets.changes.title",
+                "source": "recentChanges",
+                "options": {
+                  "columns": [
+                    {
+                      "key": "asset",
+                      "headerKey": "assets.changes.col.asset",
+                      "kind": "object-link",
+                      "field": "name",
+                      "objectType": "asset",
+                      "idField": "assetId",
+                      "iconField": "icon",
+                      "width": "30.2%"
+                    },
+                    {
+                      "key": "type",
+                      "headerKey": "assets.changes.col.type",
+                      "kind": "badge",
+                      "field": "type",
+                      "width": "20.9%",
+                      "labelPrefix": "asset.type.",
+                      "tones": {
+                        "application": "info",
+                        "network": "success",
+                        "database": "purple"
+                      }
+                    },
+                    {
+                      "key": "change",
+                      "headerKey": "assets.changes.col.change",
+                      "kind": "status-icon",
+                      "field": "change",
+                      "width": "31.9%",
+                      "labelPrefix": "asset.change.",
+                      "icons": {
+                        "registered": {
+                          "icon": "arrow-up",
+                          "tone": "success"
+                        },
+                        "configuration-updated": {
+                          "icon": "refresh",
+                          "tone": "soft"
+                        },
+                        "health-degradation": {
+                          "icon": "arrow-down",
+                          "tone": "critical"
+                        }
+                      }
+                    },
+                    {
+                      "key": "time",
+                      "headerKey": "assets.changes.col.time",
+                      "kind": "day-time",
+                      "field": "time",
+                      "dayField": "day"
+                    }
+                  ],
+                  "rowLink": {
+                    "objectType": "asset",
+                    "idField": "assetId"
+                  },
+                  "reference": {
+                    "objectType": "asset",
+                    "idField": "assetId",
+                    "summary": [
+                      {
+                        "field": "name"
+                      },
+                      {
+                        "field": "type",
+                        "labelPrefix": "asset.type."
+                      },
+                      {
+                        "field": "change",
+                        "labelPrefix": "asset.change."
+                      },
+                      {
+                        "field": "time",
+                        "dayField": "day"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "details": "details",
+        "analysis": "analysis",
+        "relationships": "relationships",
+        "evidence": "evidence",
+        "history": "history"
+      }
+    },
+    "finding": {
+      "icon": "target",
+      "subtitleKey": "objectLayer.subtitle.finding",
+      "tabs": [
+        {
+          "id": "overview",
+          "labelKey": "objectLayer.tab.overview",
+          "icon": "target"
+        },
+        {
+          "id": "details",
+          "labelKey": "objectLayer.tab.details",
+          "icon": "list"
+        },
+        {
+          "id": "analysis",
+          "labelKey": "objectLayer.tab.analysis",
+          "icon": "chart-line"
+        },
+        {
+          "id": "relationships",
+          "labelKey": "objectLayer.tab.relationships",
+          "icon": "nodes"
+        },
+        {
+          "id": "evidence",
+          "labelKey": "objectLayer.tab.evidence",
+          "icon": "layers"
+        },
+        {
+          "id": "history",
+          "labelKey": "objectLayer.tab.history",
+          "icon": "clock"
+        }
+      ],
+      "reference": {
+        "summary": [
+          {
+            "field": "name"
+          },
+          {
+            "field": "asset"
+          },
+          {
+            "field": "severity",
+            "labelPrefix": "severity."
+          },
+          {
+            "field": "firstSeenTime",
+            "dayField": "firstSeenDay"
+          }
+        ]
+      },
+      "layouts": {
+        "overview": [
+          {
+            "kind": "kpis",
+            "source": "kpis"
+          },
+          {
+            "kind": "widgets",
+            "columns": "minmax(0, 965fr) minmax(0, 571fr)",
+            "widgets": [
+              {
+                "id": "trend",
+                "type": "line-chart",
+                "titleKey": "object.trend.signal",
+                "source": "trend",
+                "options": {
+                  "area": true,
+                  "xLabelAlign": "center",
+                  "yAxisLine": true,
+                  "strokeWidth": 4,
+                  "height": 210,
+                  "gutter": 89
+                }
+              },
+              {
+                "id": "key-facts",
+                "type": "attributes",
+                "titleKey": "overview.keyFacts.title",
+                "source": "attributes",
+                "options": {
+                  "fields": [
+                    {
+                      "key": "severity",
+                      "labelKey": "attr.severity",
+                      "kind": "status-dot",
+                      "field": "severity",
+                      "labelPrefix": "severity.",
+                      "tones": {
+                        "critical": "critical",
+                        "high": "high",
+                        "medium": "medium",
+                        "low": "low"
+                      }
+                    },
+                    {
+                      "key": "status",
+                      "labelKey": "attr.status",
+                      "kind": "badge",
+                      "field": "status",
+                      "labelPrefix": "status.",
+                      "tones": {
+                        "open": "info",
+                        "acknowledged": "medium",
+                        "resolved": "success"
+                      }
+                    },
+                    {
+                      "key": "asset",
+                      "labelKey": "attr.affectedAsset",
+                      "kind": "object-link",
+                      "field": "asset",
+                      "objectType": "asset"
+                    },
+                    {
+                      "key": "metric",
+                      "labelKey": "attr.metric",
+                      "kind": "text",
+                      "field": "metric"
+                    },
+                    {
+                      "key": "detected",
+                      "labelKey": "attr.detected",
+                      "kind": "day-time",
+                      "field": "firstSeenTime",
+                      "dayField": "firstSeenDay"
+                    },
+                    {
+                      "key": "owner",
+                      "labelKey": "attr.owner",
+                      "kind": "text",
+                      "field": "owner"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "details": "details",
+        "analysis": "analysis",
+        "relationships": "relationships",
+        "evidence": "evidence",
+        "history": "history"
+      }
+    },
+    "risk": {
+      "icon": "shield",
+      "subtitleKey": "objectLayer.subtitle.risk",
+      "tabs": [
+        {
+          "id": "overview",
+          "labelKey": "objectLayer.tab.overview",
+          "icon": "target"
+        },
+        {
+          "id": "details",
+          "labelKey": "objectLayer.tab.details",
+          "icon": "list"
+        },
+        {
+          "id": "analysis",
+          "labelKey": "objectLayer.tab.analysis",
+          "icon": "chart-line"
+        },
+        {
+          "id": "relationships",
+          "labelKey": "objectLayer.tab.relationships",
+          "icon": "nodes"
+        },
+        {
+          "id": "evidence",
+          "labelKey": "objectLayer.tab.evidence",
+          "icon": "layers"
+        },
+        {
+          "id": "history",
+          "labelKey": "objectLayer.tab.history",
+          "icon": "clock"
+        }
+      ],
+      "reference": {
+        "summary": [
+          {
+            "field": "name"
+          },
+          {
+            "field": "score",
+            "templateKey": "reference.score"
+          },
+          {
+            "field": "level",
+            "labelPrefix": "risk.level."
+          },
+          {
+            "field": "owner"
+          }
+        ]
+      },
+      "layouts": {
+        "overview": [
+          {
+            "kind": "kpis",
+            "source": "kpis"
+          },
+          {
+            "kind": "widgets",
+            "columns": "minmax(0, 965fr) minmax(0, 571fr)",
+            "widgets": [
+              {
+                "id": "trend",
+                "type": "line-chart",
+                "titleKey": "object.trend.exposure",
+                "source": "trend",
+                "options": {
+                  "area": true,
+                  "xLabelAlign": "center",
+                  "yAxisLine": true,
+                  "strokeWidth": 4,
+                  "height": 210,
+                  "gutter": 89
+                }
+              },
+              {
+                "id": "key-facts",
+                "type": "attributes",
+                "titleKey": "overview.keyFacts.title",
+                "source": "attributes",
+                "options": {
+                  "fields": [
+                    {
+                      "key": "level",
+                      "labelKey": "attr.level",
+                      "kind": "badge",
+                      "field": "level",
+                      "labelPrefix": "risk.level.",
+                      "tones": {
+                        "elevated": "high",
+                        "watch": "medium",
+                        "accepted": "neutral"
+                      }
+                    },
+                    {
+                      "key": "score",
+                      "labelKey": "attr.score",
+                      "kind": "status-dot",
+                      "field": "score",
+                      "toneField": "scoreTone"
+                    },
+                    {
+                      "key": "likelihood",
+                      "labelKey": "attr.likelihood",
+                      "kind": "text",
+                      "field": "likelihood"
+                    },
+                    {
+                      "key": "impact",
+                      "labelKey": "attr.impact",
+                      "kind": "text",
+                      "field": "impact"
+                    },
+                    {
+                      "key": "trend",
+                      "labelKey": "attr.trend",
+                      "kind": "status-icon",
+                      "field": "trend",
+                      "labelPrefix": "trend.",
+                      "icons": {
+                        "rising": {
+                          "icon": "arrow-up",
+                          "tone": "critical"
+                        },
+                        "steady": {
+                          "icon": "arrow-right",
+                          "tone": "soft"
+                        },
+                        "falling": {
+                          "icon": "arrow-down",
+                          "tone": "success"
+                        }
+                      }
+                    },
+                    {
+                      "key": "owner",
+                      "labelKey": "attr.owner",
+                      "kind": "text",
+                      "field": "owner"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "details": "details",
+        "analysis": "analysis",
+        "relationships": "relationships",
+        "evidence": "evidence",
+        "history": "history"
+      }
+    },
+    "decision": {
+      "icon": "check-circle",
+      "subtitleKey": "objectLayer.subtitle.decision",
+      "tabs": [
+        {
+          "id": "overview",
+          "labelKey": "objectLayer.tab.overview",
+          "icon": "target"
+        },
+        {
+          "id": "details",
+          "labelKey": "objectLayer.tab.details",
+          "icon": "list"
+        },
+        {
+          "id": "analysis",
+          "labelKey": "objectLayer.tab.analysis",
+          "icon": "chart-line"
+        },
+        {
+          "id": "relationships",
+          "labelKey": "objectLayer.tab.relationships",
+          "icon": "nodes"
+        },
+        {
+          "id": "evidence",
+          "labelKey": "objectLayer.tab.evidence",
+          "icon": "layers"
+        },
+        {
+          "id": "history",
+          "labelKey": "objectLayer.tab.history",
+          "icon": "clock"
+        }
+      ],
+      "reference": {
+        "summary": [
+          {
+            "field": "name"
+          },
+          {
+            "field": "finding"
+          },
+          {
+            "field": "status",
+            "labelPrefix": "decision.status."
+          },
+          {
+            "field": "firstSeenTime",
+            "dayField": "firstSeenDay"
+          }
+        ]
+      },
+      "layouts": {
+        "overview": [
+          {
+            "kind": "kpis",
+            "source": "kpis"
+          },
+          {
+            "kind": "widgets",
+            "columns": "minmax(0, 965fr) minmax(0, 571fr)",
+            "widgets": [
+              {
+                "id": "trend",
+                "type": "line-chart",
+                "titleKey": "object.trend.signal",
+                "source": "trend",
+                "options": {
+                  "area": true,
+                  "xLabelAlign": "center",
+                  "yAxisLine": true,
+                  "strokeWidth": 4,
+                  "height": 210,
+                  "gutter": 89
+                }
+              },
+              {
+                "id": "key-facts",
+                "type": "attributes",
+                "titleKey": "overview.keyFacts.title",
+                "source": "attributes",
+                "options": {
+                  "fields": [
+                    {
+                      "key": "status",
+                      "labelKey": "attr.status",
+                      "kind": "badge",
+                      "field": "status",
+                      "labelPrefix": "decision.status.",
+                      "tones": {
+                        "pending": "medium",
+                        "approved": "success",
+                        "rejected": "critical"
+                      }
+                    },
+                    {
+                      "key": "finding",
+                      "labelKey": "attr.finding",
+                      "kind": "object-link",
+                      "field": "finding",
+                      "objectType": "finding"
+                    },
+                    {
+                      "key": "asset",
+                      "labelKey": "attr.targetAsset",
+                      "kind": "object-link",
+                      "field": "asset",
+                      "objectType": "asset"
+                    },
+                    {
+                      "key": "requestedBy",
+                      "labelKey": "attr.requestedBy",
+                      "kind": "icon-text",
+                      "field": "requestedBy",
+                      "iconField": "requesterIcon"
+                    },
+                    {
+                      "key": "requested",
+                      "labelKey": "attr.requested",
+                      "kind": "day-time",
+                      "field": "firstSeenTime",
+                      "dayField": "firstSeenDay"
+                    },
+                    {
+                      "key": "owner",
+                      "labelKey": "attr.owner",
+                      "kind": "text",
+                      "field": "owner"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "details": "details",
+        "analysis": "analysis",
+        "relationships": "relationships",
+        "evidence": "evidence",
+        "history": "history"
+      }
+    },
+    "asset": {
+      "icon": "server",
+      "subtitleKey": "objectLayer.subtitle.asset",
+      "tabs": [
+        {
+          "id": "overview",
+          "labelKey": "objectLayer.tab.overview",
+          "icon": "target"
+        },
+        {
+          "id": "details",
+          "labelKey": "objectLayer.tab.details",
+          "icon": "list"
+        },
+        {
+          "id": "analysis",
+          "labelKey": "objectLayer.tab.analysis",
+          "icon": "chart-line"
+        },
+        {
+          "id": "relationships",
+          "labelKey": "objectLayer.tab.relationships",
+          "icon": "nodes"
+        },
+        {
+          "id": "evidence",
+          "labelKey": "objectLayer.tab.evidence",
+          "icon": "layers"
+        },
+        {
+          "id": "history",
+          "labelKey": "objectLayer.tab.history",
+          "icon": "clock"
+        }
+      ],
+      "reference": {
+        "summary": [
+          {
+            "field": "name"
+          },
+          {
+            "field": "kind",
+            "labelPrefix": "objectKind."
+          },
+          {
+            "field": "environment"
+          },
+          {
+            "field": "health",
+            "labelPrefix": "health."
+          }
+        ]
+      },
+      "layouts": {
+        "overview": [
+          {
+            "kind": "kpis",
+            "source": "kpis"
+          },
+          {
+            "kind": "widgets",
+            "columns": "minmax(0, 965fr) minmax(0, 571fr)",
+            "widgets": [
+              {
+                "id": "trend",
+                "type": "line-chart",
+                "titleKey": "object.trend.health",
+                "source": "trend",
+                "options": {
+                  "area": true,
+                  "xLabelAlign": "center",
+                  "yAxisLine": true,
+                  "strokeWidth": 4,
+                  "height": 210,
+                  "gutter": 89
+                }
+              },
+              {
+                "id": "key-facts",
+                "type": "attributes",
+                "titleKey": "overview.keyFacts.title",
+                "source": "attributes",
+                "options": {
+                  "fields": [
+                    {
+                      "key": "kind",
+                      "labelKey": "attr.type",
+                      "kind": "badge",
+                      "field": "kind",
+                      "labelPrefix": "asset.type.",
+                      "tones": {
+                        "application": "info",
+                        "network": "success",
+                        "database": "purple",
+                        "server": "neutral"
+                      }
+                    },
+                    {
+                      "key": "health",
+                      "labelKey": "attr.health",
+                      "kind": "badge",
+                      "field": "health",
+                      "labelPrefix": "health.",
+                      "tones": {
+                        "healthy": "success",
+                        "degraded": "medium",
+                        "at-risk": "medium",
+                        "critical": "critical"
+                      }
+                    },
+                    {
+                      "key": "environment",
+                      "labelKey": "attr.environment",
+                      "kind": "text",
+                      "field": "environment"
+                    },
+                    {
+                      "key": "openFindings",
+                      "labelKey": "attr.openFindings",
+                      "kind": "text",
+                      "field": "openFindings"
+                    },
+                    {
+                      "key": "owner",
+                      "labelKey": "attr.owner",
+                      "kind": "text",
+                      "field": "owner"
+                    },
+                    {
+                      "key": "sourceSystem",
+                      "labelKey": "attr.sourceSystem",
+                      "kind": "text",
+                      "field": "sourceSystem"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "details": "details",
+        "analysis": "analysis",
+        "relationships": "relationships",
+        "evidence": "evidence",
+        "history": "history"
+      }
+    }
+  }
+}

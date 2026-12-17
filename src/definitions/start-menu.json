@@ -1,0 +1,23 @@
+{
+  "sections": [
+    { "id": "profile", "kind": "profile" },
+    { "id": "search", "kind": "search", "labelKey": "start.search.label", "placeholderKey": "start.search.placeholder" },
+    { "id": "apps", "kind": "apps", "titleKey": "start.apps.title" },
+    { "id": "recent", "kind": "recent", "titleKey": "start.recent.title", "emptyKey": "start.recent.empty", "limit": 5 },
+    {
+      "id": "quick",
+      "kind": "quick-settings",
+      "titleKey": "start.quick.title",
+      "items": [
+        { "id": "appearance", "kind": "appearance", "labelKey": "start.quick.appearance", "icon": "palette" },
+        { "id": "language", "kind": "language", "labelKey": "start.quick.language", "icon": "globe" },
+        { "id": "profile", "kind": "link", "labelKey": "start.quick.profile", "icon": "user", "href": "/profile" },
+        { "id": "settings", "kind": "link", "labelKey": "start.quick.settings", "icon": "settings", "href": "/settings" }
+      ]
+    }
+  ],
+  "power": [
+    { "id": "lock", "labelKey": "start.power.lock", "icon": "lock", "action": "lock" },
+    { "id": "sign-out", "labelKey": "start.power.signOut", "icon": "close-layer", "action": "sign-out" }
+  ]
+}

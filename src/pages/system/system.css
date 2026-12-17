@@ -1,0 +1,12 @@
+.system-page { display: flex; flex-direction: column; gap: 22px; }
+.system-page__title { font-size: 26px; font-weight: 600; color: var(--text-strong); line-height: 1.3; margin-bottom: -2px; }
+.system-page__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.system-profile { display: flex; align-items: center; gap: 20px; margin: 16px 0 10px; }
+.system-profile__name { font-size: 24px; font-weight: 600; color: var(--text-strong); }
+.system-profile__email { font-size: 18px; color: var(--text-secondary); }
+.system-settings__appearance .os-theme { margin: 18px 0 6px; }
+.system-settings__appearance .os-theme__label { width: auto; padding-left: 0; padding-right: 40px; }
+.system-settings__appearance .os-theme__options { padding-left: 40px; gap: 32px; flex-wrap: wrap; }
+.system-settings__row { display: flex; align-items: flex-end; gap: 24px; margin: 16px 0 8px; }
+.system-settings__row .os-select { display: flex; flex-direction: column; gap: 8px; }
+.system-settings__hint { font-size: 17px; color: var(--text-muted); padding-bottom: 10px; }

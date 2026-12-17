@@ -1,0 +1,32 @@
+/* Widget-specific sizing inside layouts (Level 2 layer, workspace tabs) and the Level 3 focus view. */
+
+.odl-widget--bar-list .os-barlist { margin-top: 20px; margin-bottom: 8px; }
+.odl-widget--tags.os-panel { padding-bottom: 20px; }
+.odl-widget--relationship-graph.os-panel { padding-bottom: 8px; }
+.odl-widget--table .odl-table td.os-table__action { padding: 0; }
+.odl-widget--table .os-filterbar + .odl-table { margin-top: 14px; }
+/* Tables without a leading icon column don't need the icon indent. */
+.odl-layout--workspace .odl-table th:first-child,
+.odl-layout--workspace .odl-table td:first-child { padding-left: 4px; }
+.odl-table td { padding-right: 12px; }
+.odl-widget--risk-matrix .os-panel__body { display: flex; align-items: center; justify-content: center; }
+
+/* Workspace tables are a touch roomier, matching the Overview's Recent Findings table. */
+.odl-layout--workspace .odl-table td { padding-top: 8px; padding-bottom: 8px; }
+.odl-layout--workspace .odl-widget--table.os-panel { padding-bottom: 8px; }
+
+/* Level 3 focus bodies for widget types added beyond the original three */
+.odf__body--bar-list { padding: 30px 60px 30px 50px; }
+.odf__body--bar-list .os-barlist { gap: 26px; }
+.odf__body--bar-list .os-barlist__row { font-size: 24px; }
+.odf__body--bar-list .os-barlist__bar { height: 28px; }
+.odf__body--attributes, .odf__body--tags, .odf__body--timeline { padding: 28px 44px 30px; }
+.odf__body--attributes .os-attrs__label { font-size: 21px; }
+.odf__body--attributes .os-attrs__value { font-size: 23px; }
+.odf__body--tags .os-badge { height: 36px; padding: 0 20px; border-radius: 18px; font-size: 22px; }
+.odf__body--timeline .os-timeline__title { font-size: 23px; }
+.odf__body--timeline .os-timeline__detail, .odf__body--timeline .os-timeline__time { font-size: 19px; }
+.odf__body--relationship-graph { padding: 20px 28px 24px; }
+.odf__body--risk-matrix { display: grid; place-items: center; padding: 24px 40px; }
+.odf__body--risk-matrix .os-matrix svg { max-width: 520px; }
+.odf__body--table .os-filterbar { margin-top: 0; margin-bottom: 18px; }

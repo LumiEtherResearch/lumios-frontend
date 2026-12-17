@@ -1,0 +1,4099 @@
+{
+  "FND-2026-0142": {
+    "title": "Database response degradation",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0142"
+    },
+    "attributes": {
+      "id": "FND-2026-0142",
+      "name": "Database response degradation",
+      "kind": "finding",
+      "environment": "Production",
+      "owner": "Data Platform",
+      "sourceSystem": "Postgres",
+      "firstSeenDay": "today",
+      "firstSeenTime": "11:47",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "11:52",
+      "severity": "high",
+      "status": "open",
+      "asset": "DB-PRD-002",
+      "metric": "pgsql.query.latency.p95"
+    },
+    "tags": [
+      "high",
+      "production",
+      "database",
+      "postgres",
+      "tier-1"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 76,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 1299,
+        "icon": "area-chart",
+        "tone": "high"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 2,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 1500,
+      "yStep": 500,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "high",
+          "points": [104, 147, 207, 254, 209, 275, 414, 571, 663, 816, 942, 1173, 1299]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [5, 3, 4, 2, 6, 3, 3]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 1, 0, 2, 1, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 44,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 12,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "DB-PRD-002",
+        "label": "DB-PRD-002",
+        "value": 67,
+        "tone": "critical"
+      },
+      {
+        "id": "APP-SRV-021",
+        "label": "APP-SRV-021",
+        "value": 54,
+        "tone": "high"
+      },
+      {
+        "id": "DB-RPL-003",
+        "label": "DB-RPL-003",
+        "value": 39,
+        "tone": "medium"
+      },
+      {
+        "id": "NET-SW-011",
+        "label": "NET-SW-011",
+        "value": 32,
+        "tone": "info"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0142",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0142",
+          "type": "finding",
+          "objectId": "FND-2026-0142",
+          "label": "FND-2026-0142",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:DB-PRD-002",
+          "type": "asset",
+          "objectId": "DB-PRD-002",
+          "label": "DB-PRD-002",
+          "kind": "database",
+          "icon": "database"
+        },
+        {
+          "id": "risk:RSK-2026-0031",
+          "type": "risk",
+          "objectId": "RSK-2026-0031",
+          "label": "RSK-2026-0031",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "risk:RSK-2026-0027",
+          "type": "risk",
+          "objectId": "RSK-2026-0027",
+          "label": "RSK-2026-0027",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0088",
+          "type": "decision",
+          "objectId": "DEC-2026-0088",
+          "label": "DEC-2026-0088",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:APP-SRV-021",
+          "type": "asset",
+          "objectId": "APP-SRV-021",
+          "label": "APP-SRV-021",
+          "kind": "application",
+          "icon": "server"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0142",
+          "to": "asset:DB-PRD-002",
+          "fromLabel": "FND-2026-0142",
+          "fromType": "finding",
+          "fromId": "FND-2026-0142",
+          "toLabel": "DB-PRD-002",
+          "toType": "asset",
+          "toId": "DB-PRD-002",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "DB-PRD-002"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0142",
+          "to": "risk:RSK-2026-0031",
+          "fromLabel": "FND-2026-0142",
+          "fromType": "finding",
+          "fromId": "FND-2026-0142",
+          "toLabel": "RSK-2026-0031",
+          "toType": "risk",
+          "toId": "RSK-2026-0031",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0031"
+        },
+        {
+          "id": "e3",
+          "from": "finding:FND-2026-0142",
+          "to": "risk:RSK-2026-0027",
+          "fromLabel": "FND-2026-0142",
+          "fromType": "finding",
+          "fromId": "FND-2026-0142",
+          "toLabel": "RSK-2026-0027",
+          "toType": "risk",
+          "toId": "RSK-2026-0027",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0027"
+        },
+        {
+          "id": "e4",
+          "from": "decision:DEC-2026-0088",
+          "to": "finding:FND-2026-0142",
+          "fromLabel": "DEC-2026-0088",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0088",
+          "toLabel": "FND-2026-0142",
+          "toType": "finding",
+          "toId": "FND-2026-0142",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0088"
+        },
+        {
+          "id": "e5",
+          "from": "finding:FND-2026-0142",
+          "to": "asset:APP-SRV-021",
+          "fromLabel": "FND-2026-0142",
+          "fromType": "finding",
+          "fromId": "FND-2026-0142",
+          "toLabel": "APP-SRV-021",
+          "toType": "asset",
+          "toId": "APP-SRV-021",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-021"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "postgres",
+        "signal": "pgsql.query.latency.p95",
+        "value": "1,299 ms",
+        "day": "today",
+        "time": "11:47",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "postgres",
+        "signal": "pg_stat_activity.active",
+        "value": "99 sessions",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "postgres",
+        "signal": "pg_stat_database.deadlocks",
+        "value": "4",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "78%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "db.client.operation.duration",
+        "value": "991 ms",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "pgsql.query.latency.p95 crossed its baseline on DB-PRD-002",
+        "day": "today",
+        "time": "11:47"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 76 signals into this finding",
+        "day": "today",
+        "time": "11:47"
+      },
+      {
+        "id": "h3",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0088 · Fail over read traffic to DB-RPL-003",
+        "day": "today",
+        "time": "11:52"
+      }
+    ]
+  },
+  "FND-2026-0141": {
+    "title": "Network dependency disruption",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0141"
+    },
+    "attributes": {
+      "id": "FND-2026-0141",
+      "name": "Network dependency disruption",
+      "kind": "finding",
+      "environment": "Distribution",
+      "owner": "Network Operations",
+      "sourceSystem": "Zabbix",
+      "firstSeenDay": "today",
+      "firstSeenTime": "10:32",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "10:40",
+      "severity": "critical",
+      "status": "acknowledged",
+      "asset": "NET-FW-004",
+      "metric": "net.if.packets.dropped"
+    },
+    "tags": [
+      "critical",
+      "distribution",
+      "network",
+      "firewall",
+      "edge"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 206,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 952,
+        "icon": "area-chart",
+        "tone": "critical"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 3,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 1000,
+      "yStep": 250,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "critical",
+          "points": [6, 120, 0, 0, 10, 129, 436, 952, 625, 93, 49, 85, 0]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [5, 4, 7, 3, 1, 5, 4]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 2, 0, 0, 2, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 40,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 13,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 9,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "NET-FW-004",
+        "label": "NET-FW-004",
+        "value": 62,
+        "tone": "critical"
+      },
+      {
+        "id": "NET-SW-011",
+        "label": "NET-SW-011",
+        "value": 54,
+        "tone": "high"
+      },
+      {
+        "id": "NET-LB-002",
+        "label": "NET-LB-002",
+        "value": 43,
+        "tone": "medium"
+      },
+      {
+        "id": "NET-VPN-001",
+        "label": "NET-VPN-001",
+        "value": 31,
+        "tone": "info"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0141",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0141",
+          "type": "finding",
+          "objectId": "FND-2026-0141",
+          "label": "FND-2026-0141",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:NET-FW-004",
+          "type": "asset",
+          "objectId": "NET-FW-004",
+          "label": "NET-FW-004",
+          "kind": "network",
+          "icon": "network"
+        },
+        {
+          "id": "risk:RSK-2026-0029",
+          "type": "risk",
+          "objectId": "RSK-2026-0029",
+          "label": "RSK-2026-0029",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0087",
+          "type": "decision",
+          "objectId": "DEC-2026-0087",
+          "label": "DEC-2026-0087",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:NET-SW-011",
+          "type": "asset",
+          "objectId": "NET-SW-011",
+          "label": "NET-SW-011",
+          "kind": "network",
+          "icon": "network"
+        },
+        {
+          "id": "asset:NET-LB-002",
+          "type": "asset",
+          "objectId": "NET-LB-002",
+          "label": "NET-LB-002",
+          "kind": "network",
+          "icon": "network"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0141",
+          "to": "asset:NET-FW-004",
+          "fromLabel": "FND-2026-0141",
+          "fromType": "finding",
+          "fromId": "FND-2026-0141",
+          "toLabel": "NET-FW-004",
+          "toType": "asset",
+          "toId": "NET-FW-004",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "NET-FW-004"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0141",
+          "to": "risk:RSK-2026-0029",
+          "fromLabel": "FND-2026-0141",
+          "fromType": "finding",
+          "fromId": "FND-2026-0141",
+          "toLabel": "RSK-2026-0029",
+          "toType": "risk",
+          "toId": "RSK-2026-0029",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0029"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0087",
+          "to": "finding:FND-2026-0141",
+          "fromLabel": "DEC-2026-0087",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0087",
+          "toLabel": "FND-2026-0141",
+          "toType": "finding",
+          "toId": "FND-2026-0141",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0087"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0141",
+          "to": "asset:NET-SW-011",
+          "fromLabel": "FND-2026-0141",
+          "fromType": "finding",
+          "fromId": "FND-2026-0141",
+          "toLabel": "NET-SW-011",
+          "toType": "asset",
+          "toId": "NET-SW-011",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "NET-SW-011"
+        },
+        {
+          "id": "e5",
+          "from": "finding:FND-2026-0141",
+          "to": "asset:NET-LB-002",
+          "fromLabel": "FND-2026-0141",
+          "fromType": "finding",
+          "fromId": "FND-2026-0141",
+          "toLabel": "NET-LB-002",
+          "toType": "asset",
+          "toId": "NET-LB-002",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "NET-LB-002"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "zabbix",
+        "signal": "net.if.packets.dropped",
+        "value": "952 pkt/s",
+        "day": "today",
+        "time": "10:32",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "zabbix",
+        "signal": "net.if.in.bits",
+        "value": "2.2 Gbps",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "zabbix",
+        "signal": "net.if.out.errors",
+        "value": "121 /min",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "icmppingsec",
+        "value": "20.6 ms",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "79%",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "net.if.packets.dropped crossed its baseline on NET-FW-004",
+        "day": "today",
+        "time": "10:32"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 206 signals into this finding",
+        "day": "today",
+        "time": "10:32"
+      },
+      {
+        "id": "h3",
+        "event": "acknowledged",
+        "detail": "Acknowledged by Network Operations",
+        "day": "today",
+        "time": "10:53"
+      },
+      {
+        "id": "h4",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0087 · Route distribution traffic via secondary firewall",
+        "day": "today",
+        "time": "10:40"
+      }
+    ]
+  },
+  "FND-2026-0140": {
+    "title": "Replication lag above threshold",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0140"
+    },
+    "attributes": {
+      "id": "FND-2026-0140",
+      "name": "Replication lag above threshold",
+      "kind": "finding",
+      "environment": "Production",
+      "owner": "Data Platform",
+      "sourceSystem": "Postgres",
+      "firstSeenDay": "today",
+      "firstSeenTime": "09:58",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "10:05",
+      "severity": "critical",
+      "status": "open",
+      "asset": "DB-RPL-003",
+      "metric": "pgsql.replication.lag"
+    },
+    "tags": [
+      "critical",
+      "production",
+      "database",
+      "postgres",
+      "replica"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 75,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 156,
+        "icon": "area-chart",
+        "tone": "critical"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 3,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 200,
+      "yStep": 50,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "critical",
+          "points": [0, 8, 13, 4, 5, 9, 29, 53, 71, 80, 112, 136, 156]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 6,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [3, 5, 4, 3, 3, 1, 3]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 1, 1, 1, 0, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 48,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 12,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 9,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "DB-RPL-003",
+        "label": "DB-RPL-003",
+        "value": 67,
+        "tone": "critical"
+      },
+      {
+        "id": "DB-PRD-002",
+        "label": "DB-PRD-002",
+        "value": 57,
+        "tone": "high"
+      },
+      {
+        "id": "DB-WH-001",
+        "label": "DB-WH-001",
+        "value": 43,
+        "tone": "medium"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0140",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0140",
+          "type": "finding",
+          "objectId": "FND-2026-0140",
+          "label": "FND-2026-0140",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:DB-RPL-003",
+          "type": "asset",
+          "objectId": "DB-RPL-003",
+          "label": "DB-RPL-003",
+          "kind": "database",
+          "icon": "database"
+        },
+        {
+          "id": "risk:RSK-2026-0027",
+          "type": "risk",
+          "objectId": "RSK-2026-0027",
+          "label": "RSK-2026-0027",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0086",
+          "type": "decision",
+          "objectId": "DEC-2026-0086",
+          "label": "DEC-2026-0086",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:DB-PRD-002",
+          "type": "asset",
+          "objectId": "DB-PRD-002",
+          "label": "DB-PRD-002",
+          "kind": "database",
+          "icon": "database"
+        },
+        {
+          "id": "asset:DB-WH-001",
+          "type": "asset",
+          "objectId": "DB-WH-001",
+          "label": "DB-WH-001",
+          "kind": "database",
+          "icon": "database"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0140",
+          "to": "asset:DB-RPL-003",
+          "fromLabel": "FND-2026-0140",
+          "fromType": "finding",
+          "fromId": "FND-2026-0140",
+          "toLabel": "DB-RPL-003",
+          "toType": "asset",
+          "toId": "DB-RPL-003",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "DB-RPL-003"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0140",
+          "to": "risk:RSK-2026-0027",
+          "fromLabel": "FND-2026-0140",
+          "fromType": "finding",
+          "fromId": "FND-2026-0140",
+          "toLabel": "RSK-2026-0027",
+          "toType": "risk",
+          "toId": "RSK-2026-0027",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0027"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0086",
+          "to": "finding:FND-2026-0140",
+          "fromLabel": "DEC-2026-0086",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0086",
+          "toLabel": "FND-2026-0140",
+          "toType": "finding",
+          "toId": "FND-2026-0140",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0086"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0140",
+          "to": "asset:DB-PRD-002",
+          "fromLabel": "FND-2026-0140",
+          "fromType": "finding",
+          "fromId": "FND-2026-0140",
+          "toLabel": "DB-PRD-002",
+          "toType": "asset",
+          "toId": "DB-PRD-002",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "DB-PRD-002"
+        },
+        {
+          "id": "e5",
+          "from": "finding:FND-2026-0140",
+          "to": "asset:DB-WH-001",
+          "fromLabel": "FND-2026-0140",
+          "fromType": "finding",
+          "fromId": "FND-2026-0140",
+          "toLabel": "DB-WH-001",
+          "toType": "asset",
+          "toId": "DB-WH-001",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "DB-WH-001"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "postgres",
+        "signal": "pgsql.replication.lag",
+        "value": "156 s",
+        "day": "today",
+        "time": "09:58",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "postgres",
+        "signal": "pg_stat_activity.active",
+        "value": "72 sessions",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "postgres",
+        "signal": "pg_stat_database.deadlocks",
+        "value": "3",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "57%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "db.client.operation.duration",
+        "value": "378 ms",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "pgsql.replication.lag crossed its baseline on DB-RPL-003",
+        "day": "today",
+        "time": "09:58"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 75 signals into this finding",
+        "day": "today",
+        "time": "09:58"
+      },
+      {
+        "id": "h3",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0086 · Increase replication workers on DB-RPL-003",
+        "day": "today",
+        "time": "10:05"
+      }
+    ]
+  },
+  "FND-2026-0139": {
+    "title": "Checkout API error rate spike",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0139"
+    },
+    "attributes": {
+      "id": "FND-2026-0139",
+      "name": "Checkout API error rate spike",
+      "kind": "finding",
+      "environment": "Applications",
+      "owner": "Commerce Engineering",
+      "sourceSystem": "OpenTelemetry",
+      "firstSeenDay": "today",
+      "firstSeenTime": "09:14",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "09:20",
+      "severity": "high",
+      "status": "acknowledged",
+      "asset": "APP-SRV-021",
+      "metric": "http.server.errors.rate"
+    },
+    "tags": [
+      "high",
+      "applications",
+      "application",
+      "checkout",
+      "kubernetes"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 209,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 14,
+        "icon": "area-chart",
+        "tone": "high"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 1,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 15,
+      "yStep": 5,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "high",
+          "points": [0, 2, 0, 0, 1, 1, 6, 14, 11, 2, 1, 2, 0]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [6, 6, 7, 1, 2, 1, 7]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 2, 0, 1, 0, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 23,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 13,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "APP-SRV-021",
+        "label": "APP-SRV-021",
+        "value": 66,
+        "tone": "critical"
+      },
+      {
+        "id": "DB-PRD-002",
+        "label": "DB-PRD-002",
+        "value": 50,
+        "tone": "high"
+      },
+      {
+        "id": "APP-SRV-014",
+        "label": "APP-SRV-014",
+        "value": 40,
+        "tone": "medium"
+      },
+      {
+        "id": "NET-LB-002",
+        "label": "NET-LB-002",
+        "value": 30,
+        "tone": "info"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0139",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0139",
+          "type": "finding",
+          "objectId": "FND-2026-0139",
+          "label": "FND-2026-0139",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:APP-SRV-021",
+          "type": "asset",
+          "objectId": "APP-SRV-021",
+          "label": "APP-SRV-021",
+          "kind": "application",
+          "icon": "server"
+        },
+        {
+          "id": "risk:RSK-2026-0031",
+          "type": "risk",
+          "objectId": "RSK-2026-0031",
+          "label": "RSK-2026-0031",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "risk:RSK-2026-0026",
+          "type": "risk",
+          "objectId": "RSK-2026-0026",
+          "label": "RSK-2026-0026",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0085",
+          "type": "decision",
+          "objectId": "DEC-2026-0085",
+          "label": "DEC-2026-0085",
+          "kind": "decision",
+          "icon": "check-circle"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0139",
+          "to": "asset:APP-SRV-021",
+          "fromLabel": "FND-2026-0139",
+          "fromType": "finding",
+          "fromId": "FND-2026-0139",
+          "toLabel": "APP-SRV-021",
+          "toType": "asset",
+          "toId": "APP-SRV-021",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "APP-SRV-021"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0139",
+          "to": "risk:RSK-2026-0031",
+          "fromLabel": "FND-2026-0139",
+          "fromType": "finding",
+          "fromId": "FND-2026-0139",
+          "toLabel": "RSK-2026-0031",
+          "toType": "risk",
+          "toId": "RSK-2026-0031",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0031"
+        },
+        {
+          "id": "e3",
+          "from": "finding:FND-2026-0139",
+          "to": "risk:RSK-2026-0026",
+          "fromLabel": "FND-2026-0139",
+          "fromType": "finding",
+          "fromId": "FND-2026-0139",
+          "toLabel": "RSK-2026-0026",
+          "toType": "risk",
+          "toId": "RSK-2026-0026",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0026"
+        },
+        {
+          "id": "e4",
+          "from": "decision:DEC-2026-0085",
+          "to": "finding:FND-2026-0139",
+          "fromLabel": "DEC-2026-0085",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0085",
+          "toLabel": "FND-2026-0139",
+          "toType": "finding",
+          "toId": "FND-2026-0139",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0085"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "opentelemetry",
+        "signal": "http.server.errors.rate",
+        "value": "14 %",
+        "day": "today",
+        "time": "09:14",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "opentelemetry",
+        "signal": "http.server.request.duration",
+        "value": "719 ms",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "opentelemetry",
+        "signal": "http.server.active_requests",
+        "value": "283",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "72%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "k8s.pod.restarts",
+        "value": "1",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "http.server.errors.rate crossed its baseline on APP-SRV-021",
+        "day": "today",
+        "time": "09:14"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 209 signals into this finding",
+        "day": "today",
+        "time": "09:14"
+      },
+      {
+        "id": "h3",
+        "event": "acknowledged",
+        "detail": "Acknowledged by Commerce Engineering",
+        "day": "today",
+        "time": "09:51"
+      },
+      {
+        "id": "h4",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0085 · Roll back checkout API release 4.18.2",
+        "day": "today",
+        "time": "09:20"
+      }
+    ]
+  },
+  "FND-2026-0138": {
+    "title": "TLS certificate expires in 9 days",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0138"
+    },
+    "attributes": {
+      "id": "FND-2026-0138",
+      "name": "TLS certificate expires in 9 days",
+      "kind": "finding",
+      "environment": "Distribution",
+      "owner": "Network Operations",
+      "sourceSystem": "Zabbix",
+      "firstSeenDay": "today",
+      "firstSeenTime": "08:05",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "08:31",
+      "severity": "medium",
+      "status": "open",
+      "asset": "NET-LB-002",
+      "metric": "tls.cert.days_remaining"
+    },
+    "tags": [
+      "medium",
+      "distribution",
+      "network",
+      "load-balancer",
+      "tls"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 159,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 10,
+        "icon": "area-chart",
+        "tone": "medium"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 3,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 10,
+      "yMax": 10.25,
+      "yStep": 0.25,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "info",
+          "points": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [5, 2, 2, 2, 6, 3, 7]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 0, 0, 1, 1, 1, 2]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 33,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 10,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "NET-LB-002",
+        "label": "NET-LB-002",
+        "value": 61,
+        "tone": "critical"
+      },
+      {
+        "id": "APP-SRV-021",
+        "label": "APP-SRV-021",
+        "value": 54,
+        "tone": "high"
+      },
+      {
+        "id": "APP-SRV-030",
+        "label": "APP-SRV-030",
+        "value": 41,
+        "tone": "medium"
+      },
+      {
+        "id": "NET-FW-004",
+        "label": "NET-FW-004",
+        "value": 28,
+        "tone": "info"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0138",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0138",
+          "type": "finding",
+          "objectId": "FND-2026-0138",
+          "label": "FND-2026-0138",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:NET-LB-002",
+          "type": "asset",
+          "objectId": "NET-LB-002",
+          "label": "NET-LB-002",
+          "kind": "network",
+          "icon": "network"
+        },
+        {
+          "id": "risk:RSK-2026-0024",
+          "type": "risk",
+          "objectId": "RSK-2026-0024",
+          "label": "RSK-2026-0024",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0084",
+          "type": "decision",
+          "objectId": "DEC-2026-0084",
+          "label": "DEC-2026-0084",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:APP-SRV-021",
+          "type": "asset",
+          "objectId": "APP-SRV-021",
+          "label": "APP-SRV-021",
+          "kind": "application",
+          "icon": "server"
+        },
+        {
+          "id": "asset:APP-SRV-030",
+          "type": "asset",
+          "objectId": "APP-SRV-030",
+          "label": "APP-SRV-030",
+          "kind": "application",
+          "icon": "server"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0138",
+          "to": "asset:NET-LB-002",
+          "fromLabel": "FND-2026-0138",
+          "fromType": "finding",
+          "fromId": "FND-2026-0138",
+          "toLabel": "NET-LB-002",
+          "toType": "asset",
+          "toId": "NET-LB-002",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "NET-LB-002"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0138",
+          "to": "risk:RSK-2026-0024",
+          "fromLabel": "FND-2026-0138",
+          "fromType": "finding",
+          "fromId": "FND-2026-0138",
+          "toLabel": "RSK-2026-0024",
+          "toType": "risk",
+          "toId": "RSK-2026-0024",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0024"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0084",
+          "to": "finding:FND-2026-0138",
+          "fromLabel": "DEC-2026-0084",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0084",
+          "toLabel": "FND-2026-0138",
+          "toType": "finding",
+          "toId": "FND-2026-0138",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0084"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0138",
+          "to": "asset:APP-SRV-021",
+          "fromLabel": "FND-2026-0138",
+          "fromType": "finding",
+          "fromId": "FND-2026-0138",
+          "toLabel": "APP-SRV-021",
+          "toType": "asset",
+          "toId": "APP-SRV-021",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-021"
+        },
+        {
+          "id": "e5",
+          "from": "finding:FND-2026-0138",
+          "to": "asset:APP-SRV-030",
+          "fromLabel": "FND-2026-0138",
+          "fromType": "finding",
+          "fromId": "FND-2026-0138",
+          "toLabel": "APP-SRV-030",
+          "toType": "asset",
+          "toId": "APP-SRV-030",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-030"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "zabbix",
+        "signal": "tls.cert.days_remaining",
+        "value": "10 days",
+        "day": "today",
+        "time": "08:05",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "zabbix",
+        "signal": "net.if.in.bits",
+        "value": "7.8 Gbps",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "zabbix",
+        "signal": "net.if.out.errors",
+        "value": "3 /min",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "icmppingsec",
+        "value": "28.4 ms",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "66%",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "tls.cert.days_remaining crossed its baseline on NET-LB-002",
+        "day": "today",
+        "time": "08:05"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 159 signals into this finding",
+        "day": "today",
+        "time": "08:05"
+      },
+      {
+        "id": "h3",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0084 · Schedule certificate renewal on NET-LB-002",
+        "day": "today",
+        "time": "08:12"
+      },
+      {
+        "id": "h4",
+        "event": "decision-approved",
+        "detail": "DEC-2026-0084 by M. Okafor",
+        "day": "today",
+        "time": "08:31"
+      }
+    ]
+  },
+  "FND-2026-0137": {
+    "title": "Message queue backlog growing",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0137"
+    },
+    "attributes": {
+      "id": "FND-2026-0137",
+      "name": "Message queue backlog growing",
+      "kind": "finding",
+      "environment": "Production",
+      "owner": "Integration Platform",
+      "sourceSystem": "Zabbix",
+      "firstSeenDay": "today",
+      "firstSeenTime": "07:41",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "07:55",
+      "severity": "high",
+      "status": "acknowledged",
+      "asset": "SRV-MQ-003",
+      "metric": "rabbitmq.queue.messages_ready"
+    },
+    "tags": [
+      "high",
+      "production",
+      "server",
+      "rabbitmq",
+      "messaging"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 100,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 44050,
+        "icon": "area-chart",
+        "tone": "high"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 3,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 50000,
+      "yStep": 10000,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "high",
+          "points": [4428, 6436, 10374, 15525, 14672, 21822, 23917, 23902, 28739, 32299, 35878, 43499, 44050]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [3, 5, 2, 2, 5, 6, 5]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 0, 1, 1, 2, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 37,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 15,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "SRV-MQ-003",
+        "label": "SRV-MQ-003",
+        "value": 67,
+        "tone": "critical"
+      },
+      {
+        "id": "APP-SRV-021",
+        "label": "APP-SRV-021",
+        "value": 52,
+        "tone": "high"
+      },
+      {
+        "id": "APP-SRV-008",
+        "label": "APP-SRV-008",
+        "value": 41,
+        "tone": "medium"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0137",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0137",
+          "type": "finding",
+          "objectId": "FND-2026-0137",
+          "label": "FND-2026-0137",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:SRV-MQ-003",
+          "type": "asset",
+          "objectId": "SRV-MQ-003",
+          "label": "SRV-MQ-003",
+          "kind": "server",
+          "icon": "server"
+        },
+        {
+          "id": "risk:RSK-2026-0022",
+          "type": "risk",
+          "objectId": "RSK-2026-0022",
+          "label": "RSK-2026-0022",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0083",
+          "type": "decision",
+          "objectId": "DEC-2026-0083",
+          "label": "DEC-2026-0083",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:APP-SRV-021",
+          "type": "asset",
+          "objectId": "APP-SRV-021",
+          "label": "APP-SRV-021",
+          "kind": "application",
+          "icon": "server"
+        },
+        {
+          "id": "asset:APP-SRV-008",
+          "type": "asset",
+          "objectId": "APP-SRV-008",
+          "label": "APP-SRV-008",
+          "kind": "application",
+          "icon": "server"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0137",
+          "to": "asset:SRV-MQ-003",
+          "fromLabel": "FND-2026-0137",
+          "fromType": "finding",
+          "fromId": "FND-2026-0137",
+          "toLabel": "SRV-MQ-003",
+          "toType": "asset",
+          "toId": "SRV-MQ-003",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "SRV-MQ-003"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0137",
+          "to": "risk:RSK-2026-0022",
+          "fromLabel": "FND-2026-0137",
+          "fromType": "finding",
+          "fromId": "FND-2026-0137",
+          "toLabel": "RSK-2026-0022",
+          "toType": "risk",
+          "toId": "RSK-2026-0022",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0022"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0083",
+          "to": "finding:FND-2026-0137",
+          "fromLabel": "DEC-2026-0083",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0083",
+          "toLabel": "FND-2026-0137",
+          "toType": "finding",
+          "toId": "FND-2026-0137",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0083"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0137",
+          "to": "asset:APP-SRV-021",
+          "fromLabel": "FND-2026-0137",
+          "fromType": "finding",
+          "fromId": "FND-2026-0137",
+          "toLabel": "APP-SRV-021",
+          "toType": "asset",
+          "toId": "APP-SRV-021",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-021"
+        },
+        {
+          "id": "e5",
+          "from": "finding:FND-2026-0137",
+          "to": "asset:APP-SRV-008",
+          "fromLabel": "FND-2026-0137",
+          "fromType": "finding",
+          "fromId": "FND-2026-0137",
+          "toLabel": "APP-SRV-008",
+          "toType": "asset",
+          "toId": "APP-SRV-008",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-008"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "zabbix",
+        "signal": "rabbitmq.queue.messages_ready",
+        "value": "44,050 msgs",
+        "day": "today",
+        "time": "07:41",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "zabbix",
+        "signal": "system.cpu.load.avg5",
+        "value": "9.76",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "zabbix",
+        "signal": "vm.memory.utilization",
+        "value": "83%",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "vfs.fs.size.pused",
+        "value": "87%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "process.cpu.utilization",
+        "value": "34%",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "rabbitmq.queue.messages_ready crossed its baseline on SRV-MQ-003",
+        "day": "today",
+        "time": "07:41"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 100 signals into this finding",
+        "day": "today",
+        "time": "07:41"
+      },
+      {
+        "id": "h3",
+        "event": "acknowledged",
+        "detail": "Acknowledged by Integration Platform",
+        "day": "today",
+        "time": "07:54"
+      },
+      {
+        "id": "h4",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0083 · Scale broker consumers from 6 to 10",
+        "day": "today",
+        "time": "07:55"
+      }
+    ]
+  },
+  "FND-2026-0136": {
+    "title": "Disk usage at 87% on data volume",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0136"
+    },
+    "attributes": {
+      "id": "FND-2026-0136",
+      "name": "Disk usage at 87% on data volume",
+      "kind": "finding",
+      "environment": "Production",
+      "owner": "Analytics Engineering",
+      "sourceSystem": "Postgres",
+      "firstSeenDay": "today",
+      "firstSeenTime": "06:20",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "06:45",
+      "severity": "medium",
+      "status": "open",
+      "asset": "DB-WH-001",
+      "metric": "vfs.fs.size.pused"
+    },
+    "tags": [
+      "medium",
+      "production",
+      "database",
+      "warehouse",
+      "tier-2"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 61,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 87,
+        "icon": "area-chart",
+        "tone": "medium"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 2,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 70,
+      "yMax": 90,
+      "yStep": 5,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "info",
+          "points": [72, 74, 74, 75, 77, 79, 78, 80, 81, 84, 85, 86, 87]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [3, 6, 4, 1, 4, 7, 1]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 2, 1, 0, 1, 2, 0]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 43,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 11,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "DB-WH-001",
+        "label": "DB-WH-001",
+        "value": 66,
+        "tone": "critical"
+      },
+      {
+        "id": "SRV-BAT-007",
+        "label": "SRV-BAT-007",
+        "value": 50,
+        "tone": "high"
+      },
+      {
+        "id": "DB-RPL-003",
+        "label": "DB-RPL-003",
+        "value": 41,
+        "tone": "medium"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0136",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0136",
+          "type": "finding",
+          "objectId": "FND-2026-0136",
+          "label": "FND-2026-0136",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:DB-WH-001",
+          "type": "asset",
+          "objectId": "DB-WH-001",
+          "label": "DB-WH-001",
+          "kind": "database",
+          "icon": "database"
+        },
+        {
+          "id": "risk:RSK-2026-0019",
+          "type": "risk",
+          "objectId": "RSK-2026-0019",
+          "label": "RSK-2026-0019",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0082",
+          "type": "decision",
+          "objectId": "DEC-2026-0082",
+          "label": "DEC-2026-0082",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:SRV-BAT-007",
+          "type": "asset",
+          "objectId": "SRV-BAT-007",
+          "label": "SRV-BAT-007",
+          "kind": "server",
+          "icon": "server"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0136",
+          "to": "asset:DB-WH-001",
+          "fromLabel": "FND-2026-0136",
+          "fromType": "finding",
+          "fromId": "FND-2026-0136",
+          "toLabel": "DB-WH-001",
+          "toType": "asset",
+          "toId": "DB-WH-001",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "DB-WH-001"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0136",
+          "to": "risk:RSK-2026-0019",
+          "fromLabel": "FND-2026-0136",
+          "fromType": "finding",
+          "fromId": "FND-2026-0136",
+          "toLabel": "RSK-2026-0019",
+          "toType": "risk",
+          "toId": "RSK-2026-0019",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0019"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0082",
+          "to": "finding:FND-2026-0136",
+          "fromLabel": "DEC-2026-0082",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0082",
+          "toLabel": "FND-2026-0136",
+          "toType": "finding",
+          "toId": "FND-2026-0136",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0082"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0136",
+          "to": "asset:SRV-BAT-007",
+          "fromLabel": "FND-2026-0136",
+          "fromType": "finding",
+          "fromId": "FND-2026-0136",
+          "toLabel": "SRV-BAT-007",
+          "toType": "asset",
+          "toId": "SRV-BAT-007",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "SRV-BAT-007"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "postgres",
+        "signal": "vfs.fs.size.pused",
+        "value": "87 %",
+        "day": "today",
+        "time": "06:20",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "postgres",
+        "signal": "pg_stat_activity.active",
+        "value": "46 sessions",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "postgres",
+        "signal": "pg_stat_database.deadlocks",
+        "value": "1",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "70%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "db.client.operation.duration",
+        "value": "404 ms",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "vfs.fs.size.pused crossed its baseline on DB-WH-001",
+        "day": "today",
+        "time": "06:20"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 61 signals into this finding",
+        "day": "today",
+        "time": "06:20"
+      },
+      {
+        "id": "h3",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0082 · Archive cold partitions on DB-WH-001",
+        "day": "today",
+        "time": "06:28"
+      },
+      {
+        "id": "h4",
+        "event": "decision-approved",
+        "detail": "DEC-2026-0082 by L. Chen",
+        "day": "today",
+        "time": "06:45"
+      }
+    ]
+  },
+  "FND-2026-0135": {
+    "title": "Pricing service memory pressure",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0135"
+    },
+    "attributes": {
+      "id": "FND-2026-0135",
+      "name": "Pricing service memory pressure",
+      "kind": "finding",
+      "environment": "Applications",
+      "owner": "Commerce Engineering",
+      "sourceSystem": "OpenTelemetry",
+      "firstSeenDay": "yesterday",
+      "firstSeenTime": "22:48",
+      "lastUpdatedDay": "yesterday",
+      "lastUpdatedTime": "23:02",
+      "severity": "medium",
+      "status": "acknowledged",
+      "asset": "APP-SRV-014",
+      "metric": "process.runtime.jvm.memory.used"
+    },
+    "tags": [
+      "medium",
+      "applications",
+      "application",
+      "pricing",
+      "kubernetes"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 68,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 3634,
+        "icon": "area-chart",
+        "tone": "medium"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 2,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 1500,
+      "yMax": 4000,
+      "yStep": 500,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "info",
+          "points": [2070, 1968, 2072, 2078, 2181, 2347, 2339, 2645, 2879, 3096, 3162, 3357, 3634]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [3, 5, 2, 7, 6, 4, 2]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 0, 2, 1, 1, 0]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 20,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 10,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "APP-SRV-014",
+        "label": "APP-SRV-014",
+        "value": 65,
+        "tone": "critical"
+      },
+      {
+        "id": "APP-SRV-021",
+        "label": "APP-SRV-021",
+        "value": 54,
+        "tone": "high"
+      },
+      {
+        "id": "DB-PRD-001",
+        "label": "DB-PRD-001",
+        "value": 38,
+        "tone": "medium"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0135",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0135",
+          "type": "finding",
+          "objectId": "FND-2026-0135",
+          "label": "FND-2026-0135",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:APP-SRV-014",
+          "type": "asset",
+          "objectId": "APP-SRV-014",
+          "label": "APP-SRV-014",
+          "kind": "application",
+          "icon": "server"
+        },
+        {
+          "id": "risk:RSK-2026-0026",
+          "type": "risk",
+          "objectId": "RSK-2026-0026",
+          "label": "RSK-2026-0026",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0079",
+          "type": "decision",
+          "objectId": "DEC-2026-0079",
+          "label": "DEC-2026-0079",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:APP-SRV-021",
+          "type": "asset",
+          "objectId": "APP-SRV-021",
+          "label": "APP-SRV-021",
+          "kind": "application",
+          "icon": "server"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0135",
+          "to": "asset:APP-SRV-014",
+          "fromLabel": "FND-2026-0135",
+          "fromType": "finding",
+          "fromId": "FND-2026-0135",
+          "toLabel": "APP-SRV-014",
+          "toType": "asset",
+          "toId": "APP-SRV-014",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "APP-SRV-014"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0135",
+          "to": "risk:RSK-2026-0026",
+          "fromLabel": "FND-2026-0135",
+          "fromType": "finding",
+          "fromId": "FND-2026-0135",
+          "toLabel": "RSK-2026-0026",
+          "toType": "risk",
+          "toId": "RSK-2026-0026",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0026"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0079",
+          "to": "finding:FND-2026-0135",
+          "fromLabel": "DEC-2026-0079",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0079",
+          "toLabel": "FND-2026-0135",
+          "toType": "finding",
+          "toId": "FND-2026-0135",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0079"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0135",
+          "to": "asset:APP-SRV-021",
+          "fromLabel": "FND-2026-0135",
+          "fromType": "finding",
+          "fromId": "FND-2026-0135",
+          "toLabel": "APP-SRV-021",
+          "toType": "asset",
+          "toId": "APP-SRV-021",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-021"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "opentelemetry",
+        "signal": "process.runtime.jvm.memory.used",
+        "value": "3,634 MB",
+        "day": "yesterday",
+        "time": "22:48",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "opentelemetry",
+        "signal": "http.server.request.duration",
+        "value": "838 ms",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "opentelemetry",
+        "signal": "http.server.active_requests",
+        "value": "106",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "45%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "k8s.pod.restarts",
+        "value": "4",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "process.runtime.jvm.memory.used crossed its baseline on APP-SRV-014",
+        "day": "yesterday",
+        "time": "22:48"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 68 signals into this finding",
+        "day": "yesterday",
+        "time": "22:48"
+      },
+      {
+        "id": "h3",
+        "event": "acknowledged",
+        "detail": "Acknowledged by Commerce Engineering",
+        "day": "yesterday",
+        "time": "22:54"
+      },
+      {
+        "id": "h4",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0079 · Restart pricing service pods",
+        "day": "yesterday",
+        "time": "22:55"
+      },
+      {
+        "id": "h5",
+        "event": "decision-rejected",
+        "detail": "DEC-2026-0079 by A. Reyes",
+        "day": "yesterday",
+        "time": "23:02"
+      }
+    ]
+  },
+  "FND-2026-0134": {
+    "title": "Packet loss on core uplink",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0134"
+    },
+    "attributes": {
+      "id": "FND-2026-0134",
+      "name": "Packet loss on core uplink",
+      "kind": "finding",
+      "environment": "Distribution",
+      "owner": "Network Operations",
+      "sourceSystem": "Zabbix",
+      "firstSeenDay": "today",
+      "firstSeenTime": "05:12",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "07:10",
+      "severity": "high",
+      "status": "resolved",
+      "asset": "NET-SW-011",
+      "metric": "net.if.loss.pct"
+    },
+    "tags": [
+      "high",
+      "distribution",
+      "network",
+      "switch",
+      "core"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 235,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 6,
+        "icon": "area-chart",
+        "tone": "high"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 3,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "high",
+          "points": [0, 0, 0, 0, 0, 0, 2, 6, 4, 0, 0, 0, 0]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [2, 4, 5, 2, 7, 5, 5]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 1, 0, 2, 1, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 32,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 14,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "NET-SW-011",
+        "label": "NET-SW-011",
+        "value": 65,
+        "tone": "critical"
+      },
+      {
+        "id": "DB-PRD-002",
+        "label": "DB-PRD-002",
+        "value": 54,
+        "tone": "high"
+      },
+      {
+        "id": "DB-PRD-001",
+        "label": "DB-PRD-001",
+        "value": 45,
+        "tone": "medium"
+      },
+      {
+        "id": "NET-FW-004",
+        "label": "NET-FW-004",
+        "value": 34,
+        "tone": "info"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0134",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0134",
+          "type": "finding",
+          "objectId": "FND-2026-0134",
+          "label": "FND-2026-0134",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:NET-SW-011",
+          "type": "asset",
+          "objectId": "NET-SW-011",
+          "label": "NET-SW-011",
+          "kind": "network",
+          "icon": "network"
+        },
+        {
+          "id": "decision:DEC-2026-0081",
+          "type": "decision",
+          "objectId": "DEC-2026-0081",
+          "label": "DEC-2026-0081",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:DB-PRD-002",
+          "type": "asset",
+          "objectId": "DB-PRD-002",
+          "label": "DB-PRD-002",
+          "kind": "database",
+          "icon": "database"
+        },
+        {
+          "id": "asset:DB-PRD-001",
+          "type": "asset",
+          "objectId": "DB-PRD-001",
+          "label": "DB-PRD-001",
+          "kind": "database",
+          "icon": "database"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0134",
+          "to": "asset:NET-SW-011",
+          "fromLabel": "FND-2026-0134",
+          "fromType": "finding",
+          "fromId": "FND-2026-0134",
+          "toLabel": "NET-SW-011",
+          "toType": "asset",
+          "toId": "NET-SW-011",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "NET-SW-011"
+        },
+        {
+          "id": "e2",
+          "from": "decision:DEC-2026-0081",
+          "to": "finding:FND-2026-0134",
+          "fromLabel": "DEC-2026-0081",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0081",
+          "toLabel": "FND-2026-0134",
+          "toType": "finding",
+          "toId": "FND-2026-0134",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0081"
+        },
+        {
+          "id": "e3",
+          "from": "finding:FND-2026-0134",
+          "to": "asset:DB-PRD-002",
+          "fromLabel": "FND-2026-0134",
+          "fromType": "finding",
+          "fromId": "FND-2026-0134",
+          "toLabel": "DB-PRD-002",
+          "toType": "asset",
+          "toId": "DB-PRD-002",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "DB-PRD-002"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0134",
+          "to": "asset:DB-PRD-001",
+          "fromLabel": "FND-2026-0134",
+          "fromType": "finding",
+          "fromId": "FND-2026-0134",
+          "toLabel": "DB-PRD-001",
+          "toType": "asset",
+          "toId": "DB-PRD-001",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "DB-PRD-001"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "zabbix",
+        "signal": "net.if.loss.pct",
+        "value": "6 %",
+        "day": "today",
+        "time": "05:12",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "zabbix",
+        "signal": "net.if.in.bits",
+        "value": "5.8 Gbps",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "zabbix",
+        "signal": "net.if.out.errors",
+        "value": "0 /min",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "icmppingsec",
+        "value": "11.3 ms",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "78%",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "net.if.loss.pct crossed its baseline on NET-SW-011",
+        "day": "today",
+        "time": "05:12"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 235 signals into this finding",
+        "day": "today",
+        "time": "05:12"
+      },
+      {
+        "id": "h3",
+        "event": "acknowledged",
+        "detail": "Acknowledged by Network Operations",
+        "day": "today",
+        "time": "05:51"
+      },
+      {
+        "id": "h4",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0081 · Shift uplink traffic to redundant port",
+        "day": "today",
+        "time": "05:15"
+      },
+      {
+        "id": "h5",
+        "event": "decision-approved",
+        "detail": "DEC-2026-0081 by M. Okafor",
+        "day": "today",
+        "time": "05:20"
+      },
+      {
+        "id": "h6",
+        "event": "resolved",
+        "detail": "net.if.loss.pct back within baseline",
+        "day": "today",
+        "time": "07:10"
+      }
+    ]
+  },
+  "FND-2026-0133": {
+    "title": "Batch job overran schedule window",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0133"
+    },
+    "attributes": {
+      "id": "FND-2026-0133",
+      "name": "Batch job overran schedule window",
+      "kind": "finding",
+      "environment": "Production",
+      "owner": "Analytics Engineering",
+      "sourceSystem": "Zabbix",
+      "firstSeenDay": "today",
+      "firstSeenTime": "04:30",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "07:10",
+      "severity": "low",
+      "status": "resolved",
+      "asset": "SRV-BAT-007",
+      "metric": "batch.job.duration"
+    },
+    "tags": [
+      "low",
+      "production",
+      "server",
+      "batch",
+      "scheduler"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 88,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 73,
+        "icon": "area-chart",
+        "tone": "soft"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 1,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 30,
+      "yMax": 80,
+      "yStep": 10,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "info",
+          "points": [39, 40, 40, 37, 40, 38, 53, 73, 64, 39, 38, 38, 37]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [4, 2, 4, 2, 1, 6, 4]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 1, 1, 0, 1, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 31,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 11,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "SRV-BAT-007",
+        "label": "SRV-BAT-007",
+        "value": 60,
+        "tone": "critical"
+      },
+      {
+        "id": "DB-WH-001",
+        "label": "DB-WH-001",
+        "value": 50,
+        "tone": "high"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0133",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0133",
+          "type": "finding",
+          "objectId": "FND-2026-0133",
+          "label": "FND-2026-0133",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:SRV-BAT-007",
+          "type": "asset",
+          "objectId": "SRV-BAT-007",
+          "label": "SRV-BAT-007",
+          "kind": "server",
+          "icon": "server"
+        },
+        {
+          "id": "risk:RSK-2026-0019",
+          "type": "risk",
+          "objectId": "RSK-2026-0019",
+          "label": "RSK-2026-0019",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0080",
+          "type": "decision",
+          "objectId": "DEC-2026-0080",
+          "label": "DEC-2026-0080",
+          "kind": "decision",
+          "icon": "check-circle"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0133",
+          "to": "asset:SRV-BAT-007",
+          "fromLabel": "FND-2026-0133",
+          "fromType": "finding",
+          "fromId": "FND-2026-0133",
+          "toLabel": "SRV-BAT-007",
+          "toType": "asset",
+          "toId": "SRV-BAT-007",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "SRV-BAT-007"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0133",
+          "to": "risk:RSK-2026-0019",
+          "fromLabel": "FND-2026-0133",
+          "fromType": "finding",
+          "fromId": "FND-2026-0133",
+          "toLabel": "RSK-2026-0019",
+          "toType": "risk",
+          "toId": "RSK-2026-0019",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0019"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0080",
+          "to": "finding:FND-2026-0133",
+          "fromLabel": "DEC-2026-0080",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0080",
+          "toLabel": "FND-2026-0133",
+          "toType": "finding",
+          "toId": "FND-2026-0133",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0080"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "zabbix",
+        "signal": "batch.job.duration",
+        "value": "73 min",
+        "day": "today",
+        "time": "04:30",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "zabbix",
+        "signal": "system.cpu.load.avg5",
+        "value": "1.90",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "zabbix",
+        "signal": "vm.memory.utilization",
+        "value": "51%",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "vfs.fs.size.pused",
+        "value": "71%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "process.cpu.utilization",
+        "value": "61%",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "batch.job.duration crossed its baseline on SRV-BAT-007",
+        "day": "today",
+        "time": "04:30"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 88 signals into this finding",
+        "day": "today",
+        "time": "04:30"
+      },
+      {
+        "id": "h3",
+        "event": "acknowledged",
+        "detail": "Acknowledged by Analytics Engineering",
+        "day": "today",
+        "time": "04:53"
+      },
+      {
+        "id": "h4",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0080 · Extend batch window by 30 minutes",
+        "day": "today",
+        "time": "04:36"
+      },
+      {
+        "id": "h5",
+        "event": "decision-approved",
+        "detail": "DEC-2026-0080 by S. Patel",
+        "day": "today",
+        "time": "04:41"
+      },
+      {
+        "id": "h6",
+        "event": "resolved",
+        "detail": "batch.job.duration back within baseline",
+        "day": "today",
+        "time": "07:10"
+      }
+    ]
+  },
+  "FND-2026-0132": {
+    "title": "Slow queries on customer lookup",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0132"
+    },
+    "attributes": {
+      "id": "FND-2026-0132",
+      "name": "Slow queries on customer lookup",
+      "kind": "finding",
+      "environment": "Production",
+      "owner": "Data Platform",
+      "sourceSystem": "Postgres",
+      "firstSeenDay": "yesterday",
+      "firstSeenTime": "19:06",
+      "lastUpdatedDay": "today",
+      "lastUpdatedTime": "07:10",
+      "severity": "medium",
+      "status": "resolved",
+      "asset": "DB-PRD-001",
+      "metric": "pgsql.query.latency.p95"
+    },
+    "tags": [
+      "medium",
+      "production",
+      "database",
+      "postgres",
+      "tier-1"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 145,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 487,
+        "icon": "area-chart",
+        "tone": "medium"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 3,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 600,
+      "yStep": 200,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "info",
+          "points": [487, 438, 405, 419, 405, 364, 324, 299, 248, 199, 169, 92, 79]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 6,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [4, 4, 5, 5, 4, 5, 3]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [1, 1, 1, 1, 1, 1, 0]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 26,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 8,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "DB-PRD-001",
+        "label": "DB-PRD-001",
+        "value": 64,
+        "tone": "critical"
+      },
+      {
+        "id": "APP-SRV-030",
+        "label": "APP-SRV-030",
+        "value": 54,
+        "tone": "high"
+      },
+      {
+        "id": "APP-SRV-014",
+        "label": "APP-SRV-014",
+        "value": 43,
+        "tone": "medium"
+      },
+      {
+        "id": "NET-SW-011",
+        "label": "NET-SW-011",
+        "value": 30,
+        "tone": "info"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0132",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0132",
+          "type": "finding",
+          "objectId": "FND-2026-0132",
+          "label": "FND-2026-0132",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:DB-PRD-001",
+          "type": "asset",
+          "objectId": "DB-PRD-001",
+          "label": "DB-PRD-001",
+          "kind": "database",
+          "icon": "database"
+        },
+        {
+          "id": "decision:DEC-2026-0078",
+          "type": "decision",
+          "objectId": "DEC-2026-0078",
+          "label": "DEC-2026-0078",
+          "kind": "decision",
+          "icon": "check-circle"
+        },
+        {
+          "id": "asset:APP-SRV-030",
+          "type": "asset",
+          "objectId": "APP-SRV-030",
+          "label": "APP-SRV-030",
+          "kind": "application",
+          "icon": "server"
+        },
+        {
+          "id": "asset:APP-SRV-014",
+          "type": "asset",
+          "objectId": "APP-SRV-014",
+          "label": "APP-SRV-014",
+          "kind": "application",
+          "icon": "server"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0132",
+          "to": "asset:DB-PRD-001",
+          "fromLabel": "FND-2026-0132",
+          "fromType": "finding",
+          "fromId": "FND-2026-0132",
+          "toLabel": "DB-PRD-001",
+          "toType": "asset",
+          "toId": "DB-PRD-001",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "DB-PRD-001"
+        },
+        {
+          "id": "e2",
+          "from": "decision:DEC-2026-0078",
+          "to": "finding:FND-2026-0132",
+          "fromLabel": "DEC-2026-0078",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0078",
+          "toLabel": "FND-2026-0132",
+          "toType": "finding",
+          "toId": "FND-2026-0132",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0078"
+        },
+        {
+          "id": "e3",
+          "from": "finding:FND-2026-0132",
+          "to": "asset:APP-SRV-030",
+          "fromLabel": "FND-2026-0132",
+          "fromType": "finding",
+          "fromId": "FND-2026-0132",
+          "toLabel": "APP-SRV-030",
+          "toType": "asset",
+          "toId": "APP-SRV-030",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-030"
+        },
+        {
+          "id": "e4",
+          "from": "finding:FND-2026-0132",
+          "to": "asset:APP-SRV-014",
+          "fromLabel": "FND-2026-0132",
+          "fromType": "finding",
+          "fromId": "FND-2026-0132",
+          "toLabel": "APP-SRV-014",
+          "toType": "asset",
+          "toId": "APP-SRV-014",
+          "relation": "impacts",
+          "otherType": "asset",
+          "otherId": "APP-SRV-014"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "postgres",
+        "signal": "pgsql.query.latency.p95",
+        "value": "487 ms",
+        "day": "yesterday",
+        "time": "19:06",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "postgres",
+        "signal": "pg_stat_activity.active",
+        "value": "108 sessions",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "postgres",
+        "signal": "pg_stat_database.deadlocks",
+        "value": "0",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "88%",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "opentelemetry",
+        "signal": "db.client.operation.duration",
+        "value": "904 ms",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "pgsql.query.latency.p95 crossed its baseline on DB-PRD-001",
+        "day": "yesterday",
+        "time": "19:06"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 145 signals into this finding",
+        "day": "yesterday",
+        "time": "19:06"
+      },
+      {
+        "id": "h3",
+        "event": "acknowledged",
+        "detail": "Acknowledged by Data Platform",
+        "day": "yesterday",
+        "time": "19:50"
+      },
+      {
+        "id": "h4",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0078 · Add index on customer_lookup (email)",
+        "day": "yesterday",
+        "time": "19:12"
+      },
+      {
+        "id": "h5",
+        "event": "decision-approved",
+        "detail": "DEC-2026-0078 by M. Okafor",
+        "day": "yesterday",
+        "time": "19:30"
+      },
+      {
+        "id": "h6",
+        "event": "resolved",
+        "detail": "pgsql.query.latency.p95 back within baseline",
+        "day": "today",
+        "time": "07:10"
+      }
+    ]
+  },
+  "FND-2026-0131": {
+    "title": "VPN tunnel flapping",
+    "reference": {
+      "type": "finding",
+      "id": "FND-2026-0131"
+    },
+    "attributes": {
+      "id": "FND-2026-0131",
+      "name": "VPN tunnel flapping",
+      "kind": "finding",
+      "environment": "Distribution",
+      "owner": "Network Operations",
+      "sourceSystem": "Zabbix",
+      "firstSeenDay": "yesterday",
+      "firstSeenTime": "16:40",
+      "lastUpdatedDay": "yesterday",
+      "lastUpdatedTime": "17:05",
+      "severity": "low",
+      "status": "open",
+      "asset": "NET-VPN-001",
+      "metric": "vpn.tunnel.state_changes"
+    },
+    "tags": [
+      "low",
+      "distribution",
+      "network",
+      "vpn",
+      "partners"
+    ],
+    "kpis": [
+      {
+        "id": "signals",
+        "labelKey": "object.kpi.signals",
+        "value": 168,
+        "icon": "pulse",
+        "tone": "info"
+      },
+      {
+        "id": "peak",
+        "labelKey": "object.kpi.peak",
+        "value": 11,
+        "icon": "area-chart",
+        "tone": "soft"
+      },
+      {
+        "id": "affected",
+        "labelKey": "object.kpi.affectedAssets",
+        "value": 1,
+        "icon": "nodes",
+        "tone": "medium"
+      },
+      {
+        "id": "decisions",
+        "labelKey": "object.kpi.decisions",
+        "value": 1,
+        "icon": "check-circle",
+        "tone": "soft"
+      }
+    ],
+    "trend": {
+      "xLabels": [
+        "00:00",
+        "04:00",
+        "08:00",
+        "12:00",
+        "16:00",
+        "20:00",
+        "24:00"
+      ],
+      "yMin": 0,
+      "yMax": 15,
+      "yStep": 5,
+      "series": [
+        {
+          "id": "signal",
+          "labelKey": "object.trend.series.signal",
+          "tone": "info",
+          "points": [0, 0, 0, 0, 0, 0, 5, 11, 8, 2, 0, 1, 0]
+        }
+      ]
+    },
+    "changeRate": {
+      "xLabels": [
+        "11 Dec",
+        "12 Dec",
+        "13 Dec",
+        "14 Dec",
+        "15 Dec",
+        "16 Dec",
+        "17 Dec"
+      ],
+      "yMin": 0,
+      "yMax": 8,
+      "yStep": 2,
+      "series": [
+        {
+          "id": "changes",
+          "labelKey": "analysis.changeRate.series.changes",
+          "tone": "info",
+          "points": [1, 6, 5, 3, 5, 3, 4]
+        },
+        {
+          "id": "flagged",
+          "labelKey": "analysis.changeRate.series.flagged",
+          "tone": "high",
+          "points": [0, 2, 2, 1, 2, 0, 1]
+        }
+      ]
+    },
+    "health": [
+      {
+        "id": "healthy",
+        "labelKey": "health.healthy",
+        "value": 35,
+        "tone": "success"
+      },
+      {
+        "id": "degraded",
+        "labelKey": "health.degraded",
+        "value": 12,
+        "tone": "medium"
+      },
+      {
+        "id": "critical",
+        "labelKey": "health.critical",
+        "value": 3,
+        "tone": "critical"
+      },
+      {
+        "id": "unknown",
+        "labelKey": "health.unknown",
+        "value": 2,
+        "tone": "purple"
+      }
+    ],
+    "contributors": [
+      {
+        "id": "NET-VPN-001",
+        "label": "NET-VPN-001",
+        "value": 61,
+        "tone": "critical"
+      },
+      {
+        "id": "NET-FW-004",
+        "label": "NET-FW-004",
+        "value": 54,
+        "tone": "high"
+      }
+    ],
+    "relationships": {
+      "center": "finding:FND-2026-0131",
+      "nodes": [
+        {
+          "id": "finding:FND-2026-0131",
+          "type": "finding",
+          "objectId": "FND-2026-0131",
+          "label": "FND-2026-0131",
+          "kind": "finding",
+          "icon": "target"
+        },
+        {
+          "id": "asset:NET-VPN-001",
+          "type": "asset",
+          "objectId": "NET-VPN-001",
+          "label": "NET-VPN-001",
+          "kind": "network",
+          "icon": "network"
+        },
+        {
+          "id": "risk:RSK-2026-0017",
+          "type": "risk",
+          "objectId": "RSK-2026-0017",
+          "label": "RSK-2026-0017",
+          "kind": "risk",
+          "icon": "shield"
+        },
+        {
+          "id": "decision:DEC-2026-0077",
+          "type": "decision",
+          "objectId": "DEC-2026-0077",
+          "label": "DEC-2026-0077",
+          "kind": "decision",
+          "icon": "check-circle"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "from": "finding:FND-2026-0131",
+          "to": "asset:NET-VPN-001",
+          "fromLabel": "FND-2026-0131",
+          "fromType": "finding",
+          "fromId": "FND-2026-0131",
+          "toLabel": "NET-VPN-001",
+          "toType": "asset",
+          "toId": "NET-VPN-001",
+          "relation": "affects",
+          "otherType": "asset",
+          "otherId": "NET-VPN-001"
+        },
+        {
+          "id": "e2",
+          "from": "finding:FND-2026-0131",
+          "to": "risk:RSK-2026-0017",
+          "fromLabel": "FND-2026-0131",
+          "fromType": "finding",
+          "fromId": "FND-2026-0131",
+          "toLabel": "RSK-2026-0017",
+          "toType": "risk",
+          "toId": "RSK-2026-0017",
+          "relation": "indicates",
+          "otherType": "risk",
+          "otherId": "RSK-2026-0017"
+        },
+        {
+          "id": "e3",
+          "from": "decision:DEC-2026-0077",
+          "to": "finding:FND-2026-0131",
+          "fromLabel": "DEC-2026-0077",
+          "fromType": "decision",
+          "fromId": "DEC-2026-0077",
+          "toLabel": "FND-2026-0131",
+          "toType": "finding",
+          "toId": "FND-2026-0131",
+          "relation": "addresses",
+          "otherType": "decision",
+          "otherId": "DEC-2026-0077"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "source": "zabbix",
+        "signal": "vpn.tunnel.state_changes",
+        "value": "11 /h",
+        "day": "yesterday",
+        "time": "16:40",
+        "id": "ev1"
+      },
+      {
+        "id": "ev2",
+        "source": "zabbix",
+        "signal": "net.if.in.bits",
+        "value": "3.7 Gbps",
+        "day": "today",
+        "time": "11:31"
+      },
+      {
+        "id": "ev3",
+        "source": "zabbix",
+        "signal": "net.if.out.errors",
+        "value": "55 /min",
+        "day": "today",
+        "time": "11:02"
+      },
+      {
+        "id": "ev4",
+        "source": "zabbix",
+        "signal": "icmppingsec",
+        "value": "19.3 ms",
+        "day": "today",
+        "time": "10:47"
+      },
+      {
+        "id": "ev5",
+        "source": "zabbix",
+        "signal": "system.cpu.util",
+        "value": "72%",
+        "day": "today",
+        "time": "10:15"
+      }
+    ],
+    "history": [
+      {
+        "id": "h1",
+        "event": "health-degraded",
+        "detail": "vpn.tunnel.state_changes crossed its baseline on NET-VPN-001",
+        "day": "yesterday",
+        "time": "16:40"
+      },
+      {
+        "id": "h2",
+        "event": "finding-opened",
+        "detail": "Correlated 168 signals into this finding",
+        "day": "yesterday",
+        "time": "16:40"
+      },
+      {
+        "id": "h3",
+        "event": "decision-requested",
+        "detail": "DEC-2026-0077 · Reset partner VPN tunnel",
+        "day": "yesterday",
+        "time": "16:52"
+      },
+      {
+        "id": "h4",
+        "event": "decision-rejected",
+        "detail": "DEC-2026-0077 by J. Lindqvist",
+        "day": "yesterday",
+        "time": "17:05"
+      }
+    ]
+  }
+}

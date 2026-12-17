@@ -1,0 +1,165 @@
+{
+  "kpis": [
+    {
+      "id": "assetsObserved",
+      "labelKey": "kpi.assetsObserved",
+      "value": 1284,
+      "icon": "layers",
+      "tone": "neutral",
+      "object": {
+        "type": "asset-group",
+        "id": "assets-observed"
+      }
+    },
+    {
+      "id": "activeFindings",
+      "labelKey": "kpi.activeFindings",
+      "value": 24,
+      "icon": "zoom",
+      "tone": "info"
+    },
+    {
+      "id": "elevatedRisks",
+      "labelKey": "kpi.elevatedRisks",
+      "value": 6,
+      "icon": "alert",
+      "tone": "medium"
+    },
+    {
+      "id": "criticalImpact",
+      "labelKey": "kpi.criticalImpact",
+      "value": 2,
+      "icon": "bell",
+      "tone": "critical"
+    }
+  ],
+  "trends": {
+    "xLabels": [
+      "08:00",
+      "12:00",
+      "16:00"
+    ],
+    "yMax": 160,
+    "yStep": 40,
+    "series": [
+      {
+        "id": "signals",
+        "labelKey": "pulse.trends.series.signals",
+        "tone": "info",
+        "points": [
+          33,
+          54,
+          47,
+          103,
+          77,
+          128,
+          93,
+          109,
+          67,
+          121,
+          93,
+          150,
+          108,
+          124,
+          91,
+          138,
+          121,
+          153,
+          133,
+          147,
+          161
+        ]
+      },
+      {
+        "id": "resolved",
+        "labelKey": "pulse.trends.series.resolved",
+        "tone": "success",
+        "points": [
+          17,
+          28,
+          16,
+          50,
+          37,
+          62,
+          46,
+          66,
+          33,
+          60,
+          53,
+          82,
+          60,
+          77,
+          52,
+          81,
+          71,
+          95,
+          75,
+          90,
+          105
+        ]
+      }
+    ]
+  },
+  "severity": [
+    {
+      "id": "critical",
+      "labelKey": "severity.critical",
+      "value": 2
+    },
+    {
+      "id": "high",
+      "labelKey": "severity.high",
+      "value": 6
+    },
+    {
+      "id": "medium",
+      "labelKey": "severity.medium",
+      "value": 10
+    },
+    {
+      "id": "low",
+      "labelKey": "severity.low",
+      "value": 6
+    }
+  ],
+  "recentFindings": [
+    {
+      "id": "FND-2026-0142",
+      "title": "Database response degradation",
+      "asset": "DB-PRD-002",
+      "environment": "Production",
+      "severity": "high",
+      "day": "today",
+      "time": "11:47"
+    },
+    {
+      "id": "FND-2026-0141",
+      "title": "Network dependency disruption",
+      "asset": "NET-FW-004",
+      "environment": "Distribution",
+      "severity": "critical",
+      "day": "today",
+      "time": "10:32"
+    }
+  ],
+  "recentFindingsReference": {
+    "objectType": "finding",
+    "idField": "id",
+    "summary": [
+      {
+        "field": "title"
+      },
+      {
+        "field": "asset"
+      },
+      {
+        "field": "severity",
+        "labelPrefix": "severity."
+      },
+      {
+        "field": "time",
+        "dayField": "day"
+      }
+    ]
+  }
+}

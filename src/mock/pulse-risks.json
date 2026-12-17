@@ -1,0 +1,149 @@
+{
+  "kpis": [
+    {
+      "id": "elevated",
+      "labelKey": "risks.kpi.elevated",
+      "value": 6,
+      "icon": "alert",
+      "tone": "high"
+    },
+    {
+      "id": "watch",
+      "labelKey": "risks.kpi.watch",
+      "value": 9,
+      "icon": "eye",
+      "tone": "medium"
+    },
+    {
+      "id": "accepted",
+      "labelKey": "risks.kpi.accepted",
+      "value": 4,
+      "icon": "check-circle",
+      "tone": "soft"
+    }
+  ],
+  "exposure": {
+    "xLabels": [
+      "18 Nov",
+      "25 Nov",
+      "2 Dec",
+      "9 Dec",
+      "17 Dec"
+    ],
+    "yMin": 0,
+    "yMax": 12,
+    "yStep": 3,
+    "series": [
+      {
+        "id": "elevated",
+        "labelKey": "risks.kpi.elevated",
+        "tone": "high",
+        "points": [2, 2, 3, 3, 2, 3, 4, 4, 4, 5, 4, 5, 5, 6, 6, 6]
+      },
+      {
+        "id": "watch",
+        "labelKey": "risks.kpi.watch",
+        "tone": "medium",
+        "points": [7, 8, 8, 7, 9, 9, 8, 10, 9, 9, 10, 11, 10, 9, 9, 9]
+      }
+    ]
+  },
+  "risks": [
+    {
+      "id": "RSK-2026-0031",
+      "title": "Order database saturation during peak",
+      "assets": "DB-PRD-002, APP-SRV-021",
+      "likelihood": "4",
+      "impact": "5",
+      "score": "20",
+      "scoreTone": "critical",
+      "level": "elevated",
+      "owner": "Data Platform",
+      "trend": "rising"
+    },
+    {
+      "id": "RSK-2026-0029",
+      "title": "Single edge firewall path for distribution",
+      "assets": "NET-FW-004, NET-LB-002",
+      "likelihood": "3",
+      "impact": "5",
+      "score": "15",
+      "scoreTone": "critical",
+      "level": "elevated",
+      "owner": "Network Operations",
+      "trend": "rising"
+    },
+    {
+      "id": "RSK-2026-0027",
+      "title": "Replica cannot absorb failover load",
+      "assets": "DB-RPL-003, DB-PRD-002",
+      "likelihood": "3",
+      "impact": "4",
+      "score": "12",
+      "scoreTone": "high",
+      "level": "elevated",
+      "owner": "Data Platform",
+      "trend": "steady"
+    },
+    {
+      "id": "RSK-2026-0026",
+      "title": "Checkout degradation from pricing latency",
+      "assets": "APP-SRV-014, APP-SRV-021",
+      "likelihood": "4",
+      "impact": "3",
+      "score": "12",
+      "scoreTone": "high",
+      "level": "elevated",
+      "owner": "Commerce Engineering",
+      "trend": "rising"
+    },
+    {
+      "id": "RSK-2026-0024",
+      "title": "Certificate expiry on public endpoints",
+      "assets": "NET-LB-002",
+      "likelihood": "2",
+      "impact": "4",
+      "score": "8",
+      "scoreTone": "medium",
+      "level": "watch",
+      "owner": "Security Operations",
+      "trend": "falling"
+    },
+    {
+      "id": "RSK-2026-0022",
+      "title": "Message broker storage exhaustion",
+      "assets": "SRV-MQ-003",
+      "likelihood": "3",
+      "impact": "3",
+      "score": "9",
+      "scoreTone": "medium",
+      "level": "watch",
+      "owner": "Integration Platform",
+      "trend": "steady"
+    },
+    {
+      "id": "RSK-2026-0019",
+      "title": "Batch overrun delays morning reporting",
+      "assets": "SRV-BAT-007, DB-WH-001",
+      "likelihood": "2",
+      "impact": "2",
+      "score": "4",
+      "scoreTone": "low",
+      "level": "accepted",
+      "owner": "Analytics Engineering",
+      "trend": "steady"
+    },
+    {
+      "id": "RSK-2026-0017",
+      "title": "Partner VPN instability",
+      "assets": "NET-VPN-001",
+      "likelihood": "3",
+      "impact": "1",
+      "score": "3",
+      "scoreTone": "low",
+      "level": "accepted",
+      "owner": "Network Operations",
+      "trend": "falling"
+    }
+  ]
+}

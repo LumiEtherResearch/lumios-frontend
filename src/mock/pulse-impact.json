@@ -1,0 +1,110 @@
+{
+  "kpis": [
+    {
+      "id": "services",
+      "labelKey": "impact.kpi.services",
+      "value": 5,
+      "icon": "grid",
+      "tone": "high"
+    },
+    {
+      "id": "assets",
+      "labelKey": "impact.kpi.assets",
+      "value": 37,
+      "icon": "layers",
+      "tone": "medium"
+    },
+    {
+      "id": "users",
+      "labelKey": "impact.kpi.users",
+      "value": 12400,
+      "icon": "user",
+      "tone": "info"
+    }
+  ],
+  "services": [
+    {
+      "id": "partner-distribution",
+      "name": "Partner Distribution",
+      "icon": "network",
+      "area": "Distribution",
+      "health": "critical",
+      "dependencies": "11",
+      "users": "1,850"
+    },
+    {
+      "id": "order-fulfilment",
+      "name": "Order Fulfilment",
+      "icon": "layers",
+      "area": "Operations",
+      "health": "critical",
+      "dependencies": "14",
+      "users": "640"
+    },
+    {
+      "id": "online-checkout",
+      "name": "Online Checkout",
+      "icon": "grid",
+      "area": "Commerce",
+      "health": "degraded",
+      "dependencies": "16",
+      "users": "7,200"
+    },
+    {
+      "id": "customer-portal",
+      "name": "Customer Portal",
+      "icon": "user",
+      "area": "Customer Experience",
+      "health": "degraded",
+      "dependencies": "9",
+      "users": "2,310"
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing & Promotions",
+      "icon": "chart-line",
+      "area": "Commerce",
+      "health": "at-risk",
+      "dependencies": "7",
+      "users": "400"
+    },
+    {
+      "id": "reporting",
+      "name": "Reporting & Analytics",
+      "icon": "area-chart",
+      "area": "Finance",
+      "health": "healthy",
+      "dependencies": "6",
+      "users": "0"
+    },
+    {
+      "id": "identity",
+      "name": "Identity & Access",
+      "icon": "lock",
+      "area": "Security",
+      "health": "healthy",
+      "dependencies": "5",
+      "users": "0"
+    }
+  ],
+  "byEnvironment": [
+    {
+      "id": "production",
+      "labelKey": "assets.kpi.production",
+      "value": 19,
+      "tone": "info"
+    },
+    {
+      "id": "distribution",
+      "labelKey": "assets.kpi.distribution",
+      "value": 11,
+      "tone": "medium"
+    },
+    {
+      "id": "applications",
+      "labelKey": "assets.kpi.applications",
+      "value": 7,
+      "tone": "success"
+    }
+  ]
+}

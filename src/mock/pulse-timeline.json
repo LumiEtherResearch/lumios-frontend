@@ -1,0 +1,524 @@
+{
+  "kpis": [
+    {
+      "id": "events",
+      "labelKey": "timeline.kpi.events",
+      "value": 37,
+      "icon": "clock",
+      "tone": "info"
+    },
+    {
+      "id": "findings",
+      "labelKey": "timeline.kpi.findings",
+      "value": 9,
+      "icon": "target",
+      "tone": "high"
+    },
+    {
+      "id": "decisions",
+      "labelKey": "timeline.kpi.decisions",
+      "value": 13,
+      "icon": "check-circle",
+      "tone": "success"
+    },
+    {
+      "id": "changes",
+      "labelKey": "timeline.kpi.changes",
+      "value": 15,
+      "icon": "refresh",
+      "tone": "medium"
+    }
+  ],
+  "events": [
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0088",
+      "description": "Fail over read traffic to DB-RPL-003",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "11:52",
+      "id": "EVT-0049"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0142",
+      "description": "Database response degradation on DB-PRD-002",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "11:47",
+      "id": "EVT-0048"
+    },
+    {
+      "kind": "risk-updated",
+      "type": "risk",
+      "objectId": "RSK-2026-0027",
+      "description": "Replica cannot absorb failover load",
+      "actor": "Data Platform",
+      "day": "today",
+      "time": "11:47",
+      "id": "EVT-0047"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "DB-PRD-002",
+      "description": "Orders Postgres primary",
+      "actor": "Postgres",
+      "day": "today",
+      "time": "11:47",
+      "id": "EVT-0046"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0087",
+      "description": "Route distribution traffic via secondary firewall",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "10:40",
+      "id": "EVT-0045"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0141",
+      "description": "Network dependency disruption on NET-FW-004",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "10:32",
+      "id": "EVT-0044"
+    },
+    {
+      "kind": "risk-updated",
+      "type": "risk",
+      "objectId": "RSK-2026-0029",
+      "description": "Single edge firewall path for distribution",
+      "actor": "Network Operations",
+      "day": "today",
+      "time": "10:32",
+      "id": "EVT-0043"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "NET-FW-004",
+      "description": "Edge firewall 04",
+      "actor": "Zabbix",
+      "day": "today",
+      "time": "10:32",
+      "id": "EVT-0042"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0086",
+      "description": "Increase replication workers on DB-RPL-003",
+      "actor": "A. Reyes",
+      "day": "today",
+      "time": "10:05",
+      "id": "EVT-0041"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0140",
+      "description": "Replication lag above threshold on DB-RPL-003",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "09:58",
+      "id": "EVT-0040"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "DB-RPL-003",
+      "description": "Orders read replica",
+      "actor": "Postgres",
+      "day": "today",
+      "time": "09:58",
+      "id": "EVT-0039"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0085",
+      "description": "Roll back checkout API release 4.18.2",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "09:20",
+      "id": "EVT-0038"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0139",
+      "description": "Checkout API error rate spike on APP-SRV-021",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "09:14",
+      "id": "EVT-0037"
+    },
+    {
+      "kind": "risk-updated",
+      "type": "risk",
+      "objectId": "RSK-2026-0031",
+      "description": "Order database saturation during peak",
+      "actor": "Data Platform",
+      "day": "today",
+      "time": "09:14",
+      "id": "EVT-0036"
+    },
+    {
+      "kind": "risk-updated",
+      "type": "risk",
+      "objectId": "RSK-2026-0026",
+      "description": "Checkout degradation from pricing latency",
+      "actor": "Commerce Engineering",
+      "day": "today",
+      "time": "09:14",
+      "id": "EVT-0035"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "APP-SRV-021",
+      "description": "Checkout API node 21",
+      "actor": "OpenTelemetry",
+      "day": "today",
+      "time": "09:14",
+      "id": "EVT-0034"
+    },
+    {
+      "kind": "decision-approved",
+      "type": "decision",
+      "objectId": "DEC-2026-0084",
+      "description": "Schedule certificate renewal on NET-LB-002",
+      "actor": "M. Okafor",
+      "day": "today",
+      "time": "08:31",
+      "id": "EVT-0033"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "NET-LB-002",
+      "description": "Public load balancer 02",
+      "actor": "Zabbix",
+      "day": "today",
+      "time": "08:31",
+      "id": "EVT-0032"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0084",
+      "description": "Schedule certificate renewal on NET-LB-002",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "08:12",
+      "id": "EVT-0031"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0138",
+      "description": "TLS certificate expires in 9 days on NET-LB-002",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "08:05",
+      "id": "EVT-0030"
+    },
+    {
+      "kind": "risk-updated",
+      "type": "risk",
+      "objectId": "RSK-2026-0024",
+      "description": "Certificate expiry on public endpoints",
+      "actor": "Security Operations",
+      "day": "today",
+      "time": "08:05",
+      "id": "EVT-0029"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0083",
+      "description": "Scale broker consumers from 6 to 10",
+      "actor": "J. Lindqvist",
+      "day": "today",
+      "time": "07:55",
+      "id": "EVT-0028"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0137",
+      "description": "Message queue backlog growing on SRV-MQ-003",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "07:41",
+      "id": "EVT-0027"
+    },
+    {
+      "kind": "risk-updated",
+      "type": "risk",
+      "objectId": "RSK-2026-0022",
+      "description": "Message broker storage exhaustion",
+      "actor": "Integration Platform",
+      "day": "today",
+      "time": "07:41",
+      "id": "EVT-0026"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "SRV-MQ-003",
+      "description": "Message broker 03",
+      "actor": "Zabbix",
+      "day": "today",
+      "time": "07:41",
+      "id": "EVT-0025"
+    },
+    {
+      "kind": "decision-approved",
+      "type": "decision",
+      "objectId": "DEC-2026-0082",
+      "description": "Archive cold partitions on DB-WH-001",
+      "actor": "L. Chen",
+      "day": "today",
+      "time": "06:45",
+      "id": "EVT-0024"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "DB-WH-001",
+      "description": "Analytics warehouse",
+      "actor": "Postgres",
+      "day": "today",
+      "time": "06:45",
+      "id": "EVT-0023"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0082",
+      "description": "Archive cold partitions on DB-WH-001",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "06:28",
+      "id": "EVT-0022"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0136",
+      "description": "Disk usage at 87% on data volume on DB-WH-001",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "06:20",
+      "id": "EVT-0021"
+    },
+    {
+      "kind": "decision-approved",
+      "type": "decision",
+      "objectId": "DEC-2026-0081",
+      "description": "Shift uplink traffic to redundant port",
+      "actor": "M. Okafor",
+      "day": "today",
+      "time": "05:20",
+      "id": "EVT-0020"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "NET-SW-011",
+      "description": "Core switch 11",
+      "actor": "Zabbix",
+      "day": "today",
+      "time": "05:20",
+      "id": "EVT-0019"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0081",
+      "description": "Shift uplink traffic to redundant port",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "05:15",
+      "id": "EVT-0018"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0134",
+      "description": "Packet loss on core uplink on NET-SW-011",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "05:12",
+      "id": "EVT-0017"
+    },
+    {
+      "kind": "decision-approved",
+      "type": "decision",
+      "objectId": "DEC-2026-0080",
+      "description": "Extend batch window by 30 minutes",
+      "actor": "S. Patel",
+      "day": "today",
+      "time": "04:41",
+      "id": "EVT-0016"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "SRV-BAT-007",
+      "description": "Batch scheduler 07",
+      "actor": "Zabbix",
+      "day": "today",
+      "time": "04:41",
+      "id": "EVT-0015"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0080",
+      "description": "Extend batch window by 30 minutes",
+      "actor": "S. Patel",
+      "day": "today",
+      "time": "04:36",
+      "id": "EVT-0014"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0133",
+      "description": "Batch job overran schedule window on SRV-BAT-007",
+      "actor": "Pulse Agent",
+      "day": "today",
+      "time": "04:30",
+      "id": "EVT-0013"
+    },
+    {
+      "kind": "decision-rejected",
+      "type": "decision",
+      "objectId": "DEC-2026-0079",
+      "description": "Restart pricing service pods",
+      "actor": "A. Reyes",
+      "day": "yesterday",
+      "time": "23:02",
+      "id": "EVT-0012"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "APP-SRV-014",
+      "description": "Pricing service node 14",
+      "actor": "OpenTelemetry",
+      "day": "yesterday",
+      "time": "23:02",
+      "id": "EVT-0011"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0079",
+      "description": "Restart pricing service pods",
+      "actor": "Pulse Agent",
+      "day": "yesterday",
+      "time": "22:55",
+      "id": "EVT-0010"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0135",
+      "description": "Pricing service memory pressure on APP-SRV-014",
+      "actor": "Pulse Agent",
+      "day": "yesterday",
+      "time": "22:48",
+      "id": "EVT-0009"
+    },
+    {
+      "kind": "decision-approved",
+      "type": "decision",
+      "objectId": "DEC-2026-0078",
+      "description": "Add index on customer_lookup (email)",
+      "actor": "M. Okafor",
+      "day": "yesterday",
+      "time": "19:30",
+      "id": "EVT-0008"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "DB-PRD-001",
+      "description": "Customer Postgres primary",
+      "actor": "Postgres",
+      "day": "yesterday",
+      "time": "19:30",
+      "id": "EVT-0007"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0078",
+      "description": "Add index on customer_lookup (email)",
+      "actor": "L. Chen",
+      "day": "yesterday",
+      "time": "19:12",
+      "id": "EVT-0006"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0132",
+      "description": "Slow queries on customer lookup on DB-PRD-001",
+      "actor": "Pulse Agent",
+      "day": "yesterday",
+      "time": "19:06",
+      "id": "EVT-0005"
+    },
+    {
+      "kind": "decision-rejected",
+      "type": "decision",
+      "objectId": "DEC-2026-0077",
+      "description": "Reset partner VPN tunnel",
+      "actor": "J. Lindqvist",
+      "day": "yesterday",
+      "time": "17:05",
+      "id": "EVT-0004"
+    },
+    {
+      "kind": "asset-changed",
+      "type": "asset",
+      "objectId": "NET-VPN-001",
+      "description": "Partner VPN gateway",
+      "actor": "Zabbix",
+      "day": "yesterday",
+      "time": "17:05",
+      "id": "EVT-0003"
+    },
+    {
+      "kind": "decision-requested",
+      "type": "decision",
+      "objectId": "DEC-2026-0077",
+      "description": "Reset partner VPN tunnel",
+      "actor": "Pulse Agent",
+      "day": "yesterday",
+      "time": "16:52",
+      "id": "EVT-0002"
+    },
+    {
+      "kind": "finding-detected",
+      "type": "finding",
+      "objectId": "FND-2026-0131",
+      "description": "VPN tunnel flapping on NET-VPN-001",
+      "actor": "Pulse Agent",
+      "day": "yesterday",
+      "time": "16:40",
+      "id": "EVT-0001"
+    }
+  ]
+}

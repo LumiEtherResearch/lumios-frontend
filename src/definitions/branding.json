@@ -1,0 +1,9 @@
+{
+  "logo": {
+    "src": "/brand/lumiether-logo.jpeg",
+    "altKey": "brand.logo.alt",
+    "width": 960,
+    "height": 251
+  },
+  "logoOnDark": null
+}

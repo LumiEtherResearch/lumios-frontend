@@ -1,0 +1,208 @@
+{
+  "kpis": [
+    {
+      "id": "pending",
+      "labelKey": "decisions.kpi.pending",
+      "value": 0,
+      "icon": "clock",
+      "tone": "medium",
+      "count": [
+        {
+          "source": "queue",
+          "where": {
+            "status": "pending"
+          }
+        }
+      ]
+    },
+    {
+      "id": "approved",
+      "labelKey": "decisions.kpi.approvedToday",
+      "value": 0,
+      "icon": "check-circle",
+      "tone": "success",
+      "count": [
+        {
+          "source": "queue",
+          "where": {
+            "status": "approved"
+          }
+        },
+        {
+          "source": "history",
+          "where": {
+            "status": "approved",
+            "decidedDay": "today"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rejected",
+      "labelKey": "decisions.kpi.rejectedToday",
+      "value": 0,
+      "icon": "close",
+      "tone": "critical",
+      "count": [
+        {
+          "source": "queue",
+          "where": {
+            "status": "rejected"
+          }
+        },
+        {
+          "source": "history",
+          "where": {
+            "status": "rejected",
+            "decidedDay": "today"
+          }
+        }
+      ]
+    }
+  ],
+  "queue": [
+    {
+      "id": "DEC-2026-0088",
+      "finding": "FND-2026-0142",
+      "action": "Fail over read traffic to DB-RPL-003",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "pending",
+      "day": "today",
+      "time": "11:52"
+    },
+    {
+      "id": "DEC-2026-0087",
+      "finding": "FND-2026-0141",
+      "action": "Route distribution traffic via secondary firewall",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "pending",
+      "day": "today",
+      "time": "10:40"
+    },
+    {
+      "id": "DEC-2026-0086",
+      "finding": "FND-2026-0140",
+      "action": "Increase replication workers on DB-RPL-003",
+      "requestedBy": "A. Reyes",
+      "requesterIcon": "user",
+      "status": "pending",
+      "day": "today",
+      "time": "10:05"
+    },
+    {
+      "id": "DEC-2026-0085",
+      "finding": "FND-2026-0139",
+      "action": "Roll back checkout API release 4.18.2",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "pending",
+      "day": "today",
+      "time": "09:20"
+    },
+    {
+      "id": "DEC-2026-0084",
+      "finding": "FND-2026-0138",
+      "action": "Schedule certificate renewal on NET-LB-002",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "approved",
+      "day": "today",
+      "time": "08:12",
+      "decidedBy": "M. Okafor",
+      "decidedDay": "today",
+      "decidedTime": "08:31"
+    },
+    {
+      "id": "DEC-2026-0083",
+      "finding": "FND-2026-0137",
+      "action": "Scale broker consumers from 6 to 10",
+      "requestedBy": "J. Lindqvist",
+      "requesterIcon": "user",
+      "status": "pending",
+      "day": "today",
+      "time": "07:55"
+    }
+  ],
+  "history": [
+    {
+      "id": "DEC-2026-0082",
+      "finding": "FND-2026-0136",
+      "action": "Archive cold partitions on DB-WH-001",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "approved",
+      "day": "today",
+      "time": "06:28",
+      "decidedBy": "L. Chen",
+      "decidedDay": "today",
+      "decidedTime": "06:45"
+    },
+    {
+      "id": "DEC-2026-0081",
+      "finding": "FND-2026-0134",
+      "action": "Shift uplink traffic to redundant port",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "approved",
+      "day": "today",
+      "time": "05:15",
+      "decidedBy": "M. Okafor",
+      "decidedDay": "today",
+      "decidedTime": "05:20"
+    },
+    {
+      "id": "DEC-2026-0080",
+      "finding": "FND-2026-0133",
+      "action": "Extend batch window by 30 minutes",
+      "requestedBy": "S. Patel",
+      "requesterIcon": "user",
+      "status": "approved",
+      "day": "today",
+      "time": "04:36",
+      "decidedBy": "S. Patel",
+      "decidedDay": "today",
+      "decidedTime": "04:41"
+    },
+    {
+      "id": "DEC-2026-0079",
+      "finding": "FND-2026-0135",
+      "action": "Restart pricing service pods",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "rejected",
+      "day": "yesterday",
+      "time": "22:55",
+      "decidedBy": "A. Reyes",
+      "decidedDay": "yesterday",
+      "decidedTime": "23:02"
+    },
+    {
+      "id": "DEC-2026-0078",
+      "finding": "FND-2026-0132",
+      "action": "Add index on customer_lookup (email)",
+      "requestedBy": "L. Chen",
+      "requesterIcon": "user",
+      "status": "approved",
+      "day": "yesterday",
+      "time": "19:12",
+      "decidedBy": "M. Okafor",
+      "decidedDay": "yesterday",
+      "decidedTime": "19:30"
+    },
+    {
+      "id": "DEC-2026-0077",
+      "finding": "FND-2026-0131",
+      "action": "Reset partner VPN tunnel",
+      "requestedBy": "Pulse Agent",
+      "requesterIcon": "bolt",
+      "status": "rejected",
+      "day": "yesterday",
+      "time": "16:52",
+      "decidedBy": "J. Lindqvist",
+      "decidedDay": "yesterday",
+      "decidedTime": "17:05"
+    }
+  ]
+}

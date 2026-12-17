@@ -1,0 +1,166 @@
+{
+  "kpis": [
+    {
+      "id": "open",
+      "labelKey": "findings.kpi.open",
+      "value": 18,
+      "icon": "target",
+      "tone": "info"
+    },
+    {
+      "id": "critical",
+      "labelKey": "findings.kpi.critical",
+      "value": 2,
+      "icon": "alert",
+      "tone": "critical"
+    },
+    {
+      "id": "acknowledged",
+      "labelKey": "findings.kpi.acknowledged",
+      "value": 6,
+      "icon": "check-circle",
+      "tone": "medium"
+    },
+    {
+      "id": "resolved",
+      "labelKey": "findings.kpi.resolvedToday",
+      "value": 9,
+      "icon": "check",
+      "tone": "success"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-2026-0142",
+      "title": "Database response degradation",
+      "asset": "DB-PRD-002",
+      "assetIcon": "database",
+      "environment": "Production",
+      "severity": "high",
+      "status": "open",
+      "day": "today",
+      "time": "11:47"
+    },
+    {
+      "id": "FND-2026-0141",
+      "title": "Network dependency disruption",
+      "asset": "NET-FW-004",
+      "assetIcon": "network",
+      "environment": "Distribution",
+      "severity": "critical",
+      "status": "acknowledged",
+      "day": "today",
+      "time": "10:32"
+    },
+    {
+      "id": "FND-2026-0140",
+      "title": "Replication lag above threshold",
+      "asset": "DB-RPL-003",
+      "assetIcon": "database",
+      "environment": "Production",
+      "severity": "critical",
+      "status": "open",
+      "day": "today",
+      "time": "09:58"
+    },
+    {
+      "id": "FND-2026-0139",
+      "title": "Checkout API error rate spike",
+      "asset": "APP-SRV-021",
+      "assetIcon": "server",
+      "environment": "Applications",
+      "severity": "high",
+      "status": "acknowledged",
+      "day": "today",
+      "time": "09:14"
+    },
+    {
+      "id": "FND-2026-0138",
+      "title": "TLS certificate expires in 9 days",
+      "asset": "NET-LB-002",
+      "assetIcon": "network",
+      "environment": "Distribution",
+      "severity": "medium",
+      "status": "open",
+      "day": "today",
+      "time": "08:05"
+    },
+    {
+      "id": "FND-2026-0137",
+      "title": "Message queue backlog growing",
+      "asset": "SRV-MQ-003",
+      "assetIcon": "server",
+      "environment": "Production",
+      "severity": "high",
+      "status": "acknowledged",
+      "day": "today",
+      "time": "07:41"
+    },
+    {
+      "id": "FND-2026-0136",
+      "title": "Disk usage at 87% on data volume",
+      "asset": "DB-WH-001",
+      "assetIcon": "database",
+      "environment": "Production",
+      "severity": "medium",
+      "status": "open",
+      "day": "today",
+      "time": "06:20"
+    },
+    {
+      "id": "FND-2026-0135",
+      "title": "Pricing service memory pressure",
+      "asset": "APP-SRV-014",
+      "assetIcon": "server",
+      "environment": "Applications",
+      "severity": "medium",
+      "status": "acknowledged",
+      "day": "yesterday",
+      "time": "22:48"
+    },
+    {
+      "id": "FND-2026-0134",
+      "title": "Packet loss on core uplink",
+      "asset": "NET-SW-011",
+      "assetIcon": "network",
+      "environment": "Distribution",
+      "severity": "high",
+      "status": "resolved",
+      "day": "today",
+      "time": "05:12"
+    },
+    {
+      "id": "FND-2026-0133",
+      "title": "Batch job overran schedule window",
+      "asset": "SRV-BAT-007",
+      "assetIcon": "server",
+      "environment": "Production",
+      "severity": "low",
+      "status": "resolved",
+      "day": "today",
+      "time": "04:30"
+    },
+    {
+      "id": "FND-2026-0132",
+      "title": "Slow queries on customer lookup",
+      "asset": "DB-PRD-001",
+      "assetIcon": "database",
+      "environment": "Production",
+      "severity": "medium",
+      "status": "resolved",
+      "day": "yesterday",
+      "time": "19:06"
+    },
+    {
+      "id": "FND-2026-0131",
+      "title": "VPN tunnel flapping",
+      "asset": "NET-VPN-001",
+      "assetIcon": "network",
+      "environment": "Distribution",
+      "severity": "low",
+      "status": "open",
+      "day": "yesterday",
+      "time": "16:40"
+    }
+  ]
+}
